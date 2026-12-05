@@ -21,6 +21,9 @@
     if (e.key === 'ArrowDown' || e.key === 'ArrowUp') {
       e.preventDefault();
       active = (active + (e.key === 'ArrowDown' ? 1 : -1) + shown.length) % shown.length; mark();
+      const label = shown[active].cloneNode(true);
+      label.querySelectorAll('.cmd-ico, kbd').forEach(n => n.remove());
+      status.textContent = label.textContent.replace(/\s+/g, ' ').trim();
     } else if (e.key === 'Enter') { e.preventDefault(); shown[active].click(); }
     else if (e.key === 'Escape') { input.value = ''; input.dispatchEvent(new Event('input')); }
   });

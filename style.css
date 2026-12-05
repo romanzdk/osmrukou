@@ -758,6 +758,8 @@ nav a:hover { color: var(--text); }
   color: var(--deep-muted);
   font-size: 1.05rem;
 }
+.cta-card .mail-alt { margin: 16px auto 0; font-size: .95rem; }
+.cta-card .mail-alt a { color: inherit; text-decoration: underline; text-underline-offset: 3px; }
 
 /* Footer */
 .foot {

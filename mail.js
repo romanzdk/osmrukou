@@ -9,3 +9,9 @@ document.addEventListener('click', (e) => {
   const el = e.target.closest('.js-mail');
   if (el) openMail(el.dataset.subject || 'Osm rukou');
 });
+
+document.querySelectorAll('.js-mail-addr').forEach((a) => {
+  a.href = `mailto:${parts.join('@')}`;
+  a.textContent = parts.join('@');
+  a.closest('[hidden]')?.removeAttribute('hidden');
+});
