@@ -1,32 +1,5 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" fill="none">
-  <defs>
-    <linearGradient id="bg" x1="6" y1="4" x2="58" y2="60" gradientUnits="userSpaceOnUse">
-      <stop offset="0%" stop-color="#2563eb"/>
-      <stop offset="55%" stop-color="#1d4ed8"/>
-      <stop offset="100%" stop-color="#0f2557"/>
-    </linearGradient>
-    <linearGradient id="ribbon-back" x1="18" y1="14" x2="46" y2="50" gradientUnits="userSpaceOnUse">
-      <stop offset="0%" stop-color="#7dd3fc"/>
-      <stop offset="100%" stop-color="#60a5fa"/>
-    </linearGradient>
-    <linearGradient id="ribbon-front" x1="20" y1="12" x2="44" y2="52" gradientUnits="userSpaceOnUse">
-      <stop offset="0%" stop-color="#ffffff"/>
-      <stop offset="100%" stop-color="#e0f2fe"/>
-    </linearGradient>
-    <clipPath id="center-clip">
-      <circle cx="32" cy="32" r="8.5"/>
-    </clipPath>
-    <mask id="weave-gap">
-      <rect width="64" height="64" fill="#ffffff"/>
-      <g clip-path="url(#center-clip)">
-        <path d="M32 50.5C44.5 50.5 44.5 39.4 32 32C21 25.5 21 13.5 32 13.5" stroke="#000000" stroke-width="11.5" stroke-linecap="round"/>
-      </g>
-    </mask>
-  </defs>
-  <rect width="64" height="64" rx="16" fill="url(#bg)"/>
-  <rect x=".75" y=".75" width="62.5" height="62.5" rx="15.25" stroke="#ffffff" stroke-opacity=".18" stroke-width="1.5"/>
-  <!-- Under-strand of the interlocking 8 -->
-  <path d="M32 13.5C43 13.5 43 25.5 32 32C19.5 39.4 19.5 50.5 32 50.5" stroke="url(#ribbon-back)" stroke-width="6.5" stroke-linecap="round" mask="url(#weave-gap)"/>
-  <!-- Over-strand of the interlocking 8 -->
-  <path d="M32 50.5C44.5 50.5 44.5 39.4 32 32C21 25.5 21 13.5 32 13.5" stroke="url(#ribbon-front)" stroke-width="6.5" stroke-linecap="round"/>
+  <rect x="1" y="1" width="62" height="62" rx="16" fill="#f7f8f8"/>
+  <path d="M32 13.5C43 13.5 43 25.5 32 32C19.5 39.4 19.5 50.5 32 50.5" stroke="#08090a" stroke-width="6" stroke-linecap="round"/>
+  <path d="M32 50.5C44.5 50.5 44.5 39.4 32 32C21 25.5 21 13.5 32 13.5" stroke="#08090a" stroke-width="6" stroke-linecap="round" opacity=".55"/>
 </svg>
