@@ -24,6 +24,20 @@
     } else if (e.key === 'Enter') { e.preventDefault(); shown[active].click(); }
     else if (e.key === 'Escape') { input.value = ''; input.dispatchEvent(new Event('input')); }
   });
+  const examples = ['faktury', 'kolik to stojí', 'e-maily', 'úvodní hovor'];
+  if (!matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    const base = input.placeholder;
+    let ex = 0, ch = 0, timer;
+    const stop = () => { clearTimeout(timer); input.placeholder = base; };
+    const tick = () => {
+      const word = examples[ex];
+      if (ch <= word.length) { input.placeholder = 'Zkuste: ' + word.slice(0, ch++) + '▏'; timer = setTimeout(tick, 90); }
+      else { ex = (ex + 1) % examples.length; ch = 0; timer = setTimeout(tick, 1800); }
+    };
+    timer = setTimeout(tick, 2500);
+    input.addEventListener('focus', stop, { once: true });
+    input.addEventListener('input', stop, { once: true });
+  }
   document.addEventListener('keydown', e => {
     if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === 'k') { e.preventDefault(); input.focus(); }
   });
