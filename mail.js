@@ -1,5 +1,5 @@
 // Address is split so scrapers reading the HTML/JS source don't get it as plain text.
-const parts = ['roman', 'osmrukou.cz'];
+const parts = ['chci', 'osmrukou.cz'];
 
 export function openMail(subject) {
   window.location.href = `mailto:${parts.join('@')}?subject=${encodeURIComponent(subject)}`;

@@ -11,7 +11,7 @@ Získat první klienty pro nastavení osobních AI asistentů. Jedna stránka, j
 - **Služby:** konzultace, nastavení na míru, měsíční péče. Ceny se zatím nezveřejňují.
 - **Provozovatel:** jméno a IČO v patičce, bez fotky.
 - **Osobně:** Praha a Středočeský kraj, jinak online.
-- **Kontakt:** zatím jen e-mail (roman@osmrukou.cz). Rezervace přes Cal.com je odložený nápad.
+- **Kontakt:** zatím jen e-mail (chci@osmrukou.cz). Rezervace přes Cal.com je odložený nápad.
 
 ## Čím se lišíme od konkurence
 
