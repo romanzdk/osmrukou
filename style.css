@@ -1003,6 +1003,7 @@ body.wire { --bg: #08090a; --band: #0b0c0e; --surface: #131417; --surface-2: #17
   .wire .hero h1 span { white-space: nowrap; }
   main > section:not(.hero) > .wrap:not(.two-col) { display: grid; grid-template-columns: 340px minmax(0, 1fr); column-gap: 80px; align-items: start; }
   main > section:not(.hero) > .wrap:not(.two-col) > * { grid-column: 2; }
+  main > section.cta-wrap > .wrap > .cta-card { grid-column: 1 / -1; width: 100%; max-width: 960px; margin-inline: auto; }
   main > section:not(.hero) > .wrap > .sec-head { grid-column: 1; grid-row: 1 / span 3; position: sticky; top: 110px; margin-bottom: 0; }
   .sec-head h2 { font-size: clamp(2.2rem, 3vw, 3rem); }
   .sec-head .sub { font-size: 1rem; }
