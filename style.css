@@ -1042,3 +1042,24 @@ body.wire { --bg: #08090a; --band: #0b0c0e; --surface: #131417; --surface-2: #17
 @media (max-width: 1100px) {
   .brand-tag { display: none; }
 }
+/* Paleta: ať je vidět, že se na ni dá klikat a psát */
+.cmd-row { cursor: pointer; transition: background .15s, color .15s; }
+.cmd-row:not(.on) kbd { display: none; }
+.cmd-row.on::after { display: none; }
+.cmd-row::after { content: "→"; margin-left: auto; padding-right: 4px; color: #6b7079; transition: transform .15s, color .15s; }
+.cmd-row:hover::after, .cmd-row.on::after { color: #5eead4; transform: translateX(3px); }
+.cmd-in input::placeholder { color: #c9ccd1; }
+.cmd { animation: cmd-glow 2.4s ease-out .8s 2; }
+@keyframes cmd-glow { 0%, 100% { border-color: #383b42; } 40% { border-color: #5eead4; box-shadow: inset 0 1px 0 rgba(255,255,255,.05), 0 24px 50px -24px rgba(0,0,0,.8), 0 0 0 4px rgba(94,234,212,.15); } }
+.cmd-hint { margin: 10px 2px 0; font: 500 .74rem/1.6 ui-monospace, "SF Mono", Menlo, monospace; color: #8a8f98; }
+.cmd-hint kbd { padding: 1px 5px; font-size: .66rem; }
+.cmd-hint-touch { display: none; }
+@media (hover: none), (max-width: 640px) {
+  .cmd-hint-key { display: none; }
+  .cmd-hint-touch { display: inline; }
+  .cmd-row.on::after { display: inline; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .cmd { animation: none; }
+  .cmd-row::after { transition: none; }
+}
