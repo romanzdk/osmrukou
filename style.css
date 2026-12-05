@@ -346,8 +346,8 @@ nav a:hover { color: var(--text); }
   position: relative;
   z-index: 1;
   display: grid;
-  grid-template-columns: minmax(0, 1fr) 104px minmax(0, 1.15fr);
-  gap: 14px;
+  grid-template-columns: minmax(0, 1fr) 114px minmax(0, 1.15fr);
+  gap: 20px;
   align-items: center;
 }
 .wf-label {
@@ -404,19 +404,21 @@ nav a:hover { color: var(--text); }
   justify-items: center;
   gap: 6px;
   margin-top: 26px;
+  padding: 14px 10px 12px;
+  border-radius: 18px;
+  background: var(--surface);
+  border: 1px solid var(--accent-border);
+  box-shadow: 0 0 0 5px var(--accent-soft), var(--shadow-md);
   text-align: center;
 }
 .hub-badge {
   display: grid;
   place-items: center;
-  width: 60px;
-  height: 60px;
-  border-radius: 18px;
-  background: var(--surface);
-  border: 1px solid var(--accent-border);
-  box-shadow: 0 0 0 6px var(--accent-soft), var(--shadow-md);
+  width: 44px;
+  height: 44px;
+  margin-bottom: 2px;
 }
-.hub-badge img { border-radius: 11px; }
+.hub-badge img { border-radius: 11px; box-shadow: 0 4px 12px rgba(37, 99, 235, .24); }
 .workflow-hub strong { font-size: .8rem; font-weight: 800; color: var(--text); line-height: 1.2; }
 .workflow-hub span { font-size: .7rem; color: var(--muted); line-height: 1.2; }
 
@@ -500,7 +502,7 @@ nav a:hover { color: var(--text); }
 }
 .proof-head { margin-bottom: 22px; }
 .proof-head h3 { color: var(--on-deep); font-size: 1.35rem; margin: 0; }
-.proof-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px; }
+.proof-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
 .proof-item {
   padding: 20px 22px;
   border-radius: 16px;
@@ -809,9 +811,8 @@ nav a:hover { color: var(--text); }
   .workflow-col li { padding: 8px 9px; font-size: .79rem; min-height: 44px; }
   .workflow-hub {
     margin-top: 0;
-    padding: 12px 0;
-    border-top: 1px dashed var(--line-strong);
-    border-bottom: 1px dashed var(--line-strong);
+    padding: 14px 16px;
+    box-shadow: var(--shadow-sm);
   }
 }
 @media (prefers-reduced-motion: reduce) {
