@@ -11,7 +11,8 @@
   <meta property="og:url" content="https://osmrukou.cz/">
   <meta property="og:title" content="Osm rukou – zvládněte víc s menší námahou">
   <meta property="og:description" content="Naučím vás používat AI v každodenní práci. Společně vybereme nástroje, propojíme je a nastavíme automatizace, které vám šetří čas.">
-  <meta name="theme-color" content="#0b1930">
+  <meta name="theme-color" content="#f8fafc" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#090e1a" media="(prefers-color-scheme: dark)">
   <link rel="icon" href="favicon.svg" type="image/svg+xml">
   <meta http-equiv="Content-Security-Policy" content="default-src 'self'; font-src 'self'; img-src 'self' data:; object-src 'none'; base-uri 'none'; form-action 'none'">
   <link rel="preload" href="fonts/jakarta-latin.woff2" as="font" type="font/woff2" crossorigin>
@@ -28,15 +29,23 @@
 </head>
 <body>
   <a class="skip" href="#obsah">Přeskočit na obsah</a>
+
   <header class="top">
     <div class="wrap top-in">
-      <a class="brand" href="./"><img src="favicon.svg" alt="" width="36" height="36"> Osm rukou</a>
+      <a class="brand" href="./">
+        <img src="favicon.svg" alt="" width="34" height="34">
+        <span>Osm rukou</span>
+      </a>
       <nav aria-label="Hlavní">
         <a href="#co-zvladne">Příklady</a>
         <a href="#soukromi">Soukromí</a>
         <a href="#sluzby">Služby</a>
         <a href="#proc-ja">Proč já</a>
-        <button type="button" class="btn btn-small js-mail" data-subject="Osm rukou – konzultace">Napište mi</button>
+        <a href="#otazky">Otázky</a>
+        <button type="button" class="btn btn-small js-mail" data-subject="Osm rukou – konzultace">
+          Napište mi
+          <svg class="btn-ico" viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M4.5 10h11m-4.5-4.5L15.5 10 11 14.5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </button>
       </nav>
     </div>
   </header>
@@ -44,40 +53,111 @@
   <main id="obsah">
     <section class="hero">
       <div class="wrap hero-in">
-        <div>
-          <p class="kicker">Praktická AI pro OSVČ a malé firmy</p>
+        <div class="hero-copy">
+          <p class="kicker"><span class="kicker-dot" aria-hidden="true"></span>Praktická AI pro OSVČ a malé firmy</p>
           <h1>Zvládněte víc <span>s menší námahou.</span></h1>
           <p class="lead">Naučím vás používat AI tak, aby vám šetřila čas i peníze. Společně vybereme a nastavíme nástroje pro vaši práci. Ukážu vám, jak je používat, upravovat a spravovat.</p>
           <div class="actions">
-            <button type="button" class="btn btn-primary js-mail" data-subject="Osm rukou – konzultace">Domluvit úvodní hovor</button>
+            <button type="button" class="btn btn-primary js-mail" data-subject="Osm rukou – konzultace">
+              Domluvit úvodní hovor
+              <svg class="btn-ico" viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M4.5 10h11m-4.5-4.5L15.5 10 11 14.5" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </button>
             <a class="btn btn-ghost" href="#co-zvladne">Prohlédnout příklady</a>
           </div>
-          <p class="note">Krátký úvodní hovor je zdarma. Osobně v Praze a ve Středočeském kraji, online po celém Česku.</p>
+          <ul class="hero-meta">
+            <li>
+              <svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><circle cx="10" cy="10" r="7.5" stroke="currentColor" stroke-width="1.6"/><path d="M10 6v4l2.5 1.5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
+              Úvodní hovor zdarma
+            </li>
+            <li>
+              <svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M10 17.5s5.5-4.5 5.5-9a5.5 5.5 0 1 0-11 0c0 4.5 5.5 9 5.5 9Z" stroke="currentColor" stroke-width="1.6"/><circle cx="10" cy="8.5" r="2" stroke="currentColor" stroke-width="1.6"/></svg>
+              Praha a Středočeský kraj
+            </li>
+            <li>
+              <svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><circle cx="10" cy="10" r="7.5" stroke="currentColor" stroke-width="1.6"/><path d="M2.5 10h15M10 2.5a11 11 0 0 1 0 15m0-15a11 11 0 0 0 0 15" stroke="currentColor" stroke-width="1.5"/></svg>
+              Online po celém Česku
+            </li>
+          </ul>
         </div>
+
         <figure class="workflow">
-          <figcaption>Jak AI propojí vaši práci</figcaption>
-          <div class="workflow-grid">
-            <div class="workflow-sources">
-              <h2>Vstupy</h2>
-              <ul>
-                <li>E-maily</li>
-                <li>Kalendář</li>
-                <li>Dokumenty</li>
-                <li>CRM a tabulky</li>
-              </ul>
-            </div>
-            <div class="workflow-hub">
-              <img src="favicon.svg" alt="" width="44" height="44">
-              <span>AI nástroje</span>
-            </div>
-            <div class="workflow-results">
-              <h2>Výstupy</h2>
-              <ul>
-                <li>Odpovědi klientům</li>
-                <li>Podklady na schůzky</li>
-                <li>Shrnutí a úkoly</li>
-                <li>Přehled zakázek</li>
-              </ul>
+          <div class="workflow-bar">
+            <figcaption>Jak AI propojí vaši práci</figcaption>
+            <span class="status-pill"><span class="status-dot" aria-hidden="true"></span>Automatizace</span>
+          </div>
+          <div class="workflow-stage">
+            <svg class="workflow-lines" viewBox="0 0 560 280" preserveAspectRatio="none" aria-hidden="true">
+              <defs>
+                <linearGradient id="wf-line-in" x1="0%" y1="0%" x2="100%" y2="0%">
+                  <stop offset="0%" stop-color="currentColor" stop-opacity=".28"/>
+                  <stop offset="100%" stop-color="currentColor" stop-opacity=".85"/>
+                </linearGradient>
+                <linearGradient id="wf-line-out" x1="0%" y1="0%" x2="100%" y2="0%">
+                  <stop offset="0%" stop-color="currentColor" stop-opacity=".85"/>
+                  <stop offset="100%" stop-color="currentColor" stop-opacity=".38"/>
+                </linearGradient>
+              </defs>
+              <!-- Left nodes to center hub -->
+              <path d="M150 30 C215 30, 224 118, 272 118" stroke="url(#wf-line-in)" stroke-width="2" fill="none"/>
+              <path d="M150 103 C212 103, 224 118, 272 118" stroke="url(#wf-line-in)" stroke-width="2" fill="none"/>
+              <path d="M150 177 C212 177, 224 118, 272 118" stroke="url(#wf-line-in)" stroke-width="2" fill="none"/>
+              <path d="M150 250 C215 250, 224 118, 272 118" stroke="url(#wf-line-in)" stroke-width="2" fill="none"/>
+              <!-- Center hub to right nodes -->
+              <path d="M288 118 C336 118, 345 30, 410 30" stroke="url(#wf-line-out)" stroke-width="2" fill="none"/>
+              <path d="M288 118 C336 118, 348 103, 410 103" stroke="url(#wf-line-out)" stroke-width="2" fill="none"/>
+              <path d="M288 118 C336 118, 348 177, 410 177" stroke="url(#wf-line-out)" stroke-width="2" fill="none"/>
+              <path d="M288 118 C336 118, 345 250, 410 250" stroke="url(#wf-line-out)" stroke-width="2" fill="none"/>
+            </svg>
+            <div class="workflow-grid">
+              <div class="workflow-col workflow-sources">
+                <span class="wf-label">Vstupy</span>
+                <ul>
+                  <li>
+                    <span class="wf-ico" aria-hidden="true"><svg viewBox="0 0 20 20" fill="none"><rect x="2.5" y="4.5" width="15" height="11" rx="2" stroke="currentColor" stroke-width="1.6"/><path d="M3.5 5.8 10 10.6l6.5-4.8" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg></span>
+                    <span>E-maily</span>
+                  </li>
+                  <li>
+                    <span class="wf-ico" aria-hidden="true"><svg viewBox="0 0 20 20" fill="none"><rect x="3" y="4" width="14" height="13" rx="2" stroke="currentColor" stroke-width="1.6"/><path d="M3 8.5h14M7 2.5v3M13 2.5v3" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg></span>
+                    <span>Kalendář</span>
+                  </li>
+                  <li>
+                    <span class="wf-ico" aria-hidden="true"><svg viewBox="0 0 20 20" fill="none"><path d="M6 2.5h5.5L15.5 6.5v11a1.5 1.5 0 0 1-1.5 1.5H6a1.5 1.5 0 0 1-1.5-1.5v-13A1.5 1.5 0 0 1 6 2.5Z" stroke="currentColor" stroke-width="1.6"/><path d="M11 2.5v4.5h4.5M7.5 11h5M7.5 14h3.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg></span>
+                    <span>Dokumenty</span>
+                  </li>
+                  <li>
+                    <span class="wf-ico" aria-hidden="true"><svg viewBox="0 0 20 20" fill="none"><ellipse cx="10" cy="5.5" rx="6.5" ry="2.5" stroke="currentColor" stroke-width="1.6"/><path d="M3.5 5.5v9c0 1.4 2.9 2.5 6.5 2.5s6.5-1.1 6.5-2.5v-9M3.5 10c0 1.4 2.9 2.5 6.5 2.5s6.5-1.1 6.5-2.5" stroke="currentColor" stroke-width="1.6"/></svg></span>
+                    <span>CRM a tabulky</span>
+                  </li>
+                </ul>
+              </div>
+              <div class="workflow-hub">
+                <div class="hub-badge">
+                  <img src="favicon.svg" alt="" width="40" height="40">
+                </div>
+                <strong>AI nástroje</strong>
+                <span>Podle vašich pravidel</span>
+              </div>
+              <div class="workflow-col workflow-results">
+                <span class="wf-label">Výstupy</span>
+                <ul>
+                  <li>
+                    <span class="wf-ico" aria-hidden="true"><svg viewBox="0 0 20 20" fill="none"><path d="M17 3.5 9.2 11.3M17 3.5l-4.8 13.5-3-5.7-5.7-3L17 3.5Z" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/></svg></span>
+                    <span>Odpovědi klientům</span>
+                  </li>
+                  <li>
+                    <span class="wf-ico" aria-hidden="true"><svg viewBox="0 0 20 20" fill="none"><rect x="3" y="5.5" width="14" height="11" rx="2" stroke="currentColor" stroke-width="1.6"/><path d="M7.5 5.5V4a1 1 0 0 1 1-1h3a1 1 0 0 1 1 1v1.5M3 10.5h14" stroke="currentColor" stroke-width="1.5"/></svg></span>
+                    <span>Podklady na schůzky</span>
+                  </li>
+                  <li>
+                    <span class="wf-ico" aria-hidden="true"><svg viewBox="0 0 20 20" fill="none"><path d="M4 6l1.5 1.5L8.5 4.5M4 11l1.5 1.5L8.5 9.5M4 16l1.5 1.5L8.5 14.5M11 6h5.5M11 11h5.5M11 16h5.5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+                    <span>Shrnutí a úkoly</span>
+                  </li>
+                  <li>
+                    <span class="wf-ico" aria-hidden="true"><svg viewBox="0 0 20 20" fill="none"><path d="M3.5 16.5h13M5.5 16.5V11M10 16.5V6.5M14.5 16.5V9" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></span>
+                    <span>Přehled zakázek</span>
+                  </li>
+                </ul>
+              </div>
             </div>
           </div>
         </figure>
@@ -86,18 +166,30 @@
 
     <section class="band">
       <div class="wrap">
-        <h2>Proč Osm rukou?</h2>
-        <p class="sub">Osm rukou odkazuje na chobotnici. Zatímco vy se věnujete klientům, AI vám může současně třídit poštu, připravovat podklady nebo hlídat termíny. I v malém týmu tak zvládnete víc práce s menším přepisováním a dohledáváním.</p>
+        <div class="sec-head">
+          <p class="eyebrow">Význam značky</p>
+          <h2>Proč Osm rukou?</h2>
+          <p class="sub">Osm rukou odkazuje na chobotnici. Zatímco vy se věnujete klientům, AI vám může současně třídit poštu, připravovat podklady nebo hlídat termíny. I v malém týmu tak zvládnete víc práce s menším přepisováním a dohledáváním.</p>
+        </div>
         <div class="grid three">
           <article class="card">
+            <div class="icon-box" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none"><path d="M20 21a8 8 0 0 0-16 0" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/><circle cx="12" cy="8" r="4" stroke="currentColor" stroke-width="1.8"/></svg>
+            </div>
             <h3>OSVČ</h3>
             <p>Když zakázky, e-maily, faktury i termíny řešíte sami, AI vám pomůže s rutinou a uvolní čas na placenou práci.</p>
           </article>
           <article class="card">
+            <div class="icon-box" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none"><path d="M4 21V6a2 2 0 0 1 2-2h7a2 2 0 0 1 2 2v15M15 11h3a2 2 0 0 1 2 2v8M2 21h20M8 8h3M8 12h3M8 16h3" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </div>
             <h3>Majitelé malých firem</h3>
             <p>Propojíme nástroje, které už používáte. Údaje z poptávky se třeba automaticky propíšou do CRM a kolega dostane úkol.</p>
           </article>
           <article class="card">
+            <div class="icon-box" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none"><path d="M12 3 3 7.5 12 12l9-4.5L12 3Z" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><path d="M3 12l9 4.5 9-4.5M3 16.5 12 21l9-4.5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </div>
             <h3>Manažeři</h3>
             <p>AI může před poradou připravit podklady, shrnout dlouhá vlákna a po ní rozepsat úkoly podle domluvy.</p>
           </article>
@@ -107,59 +199,123 @@
 
     <section id="co-zvladne">
       <div class="wrap">
-        <h2>Co můžete svěřit AI</h2>
-        <p class="sub">Začneme tím, co se u vás opakuje a zabírá nejvíc času. Tady jsou příklady z běžného pracovního dne.</p>
+        <div class="sec-head">
+          <p class="eyebrow">Příklady z praxe</p>
+          <h2>Co můžete svěřit AI</h2>
+          <p class="sub">Začneme tím, co se u vás opakuje a zabírá nejvíc času. Tady jsou příklady z běžného pracovního dne.</p>
+        </div>
         <div class="grid three">
           <article class="card">
+            <div class="icon-box" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none"><rect x="3" y="5" width="18" height="14" rx="2.5" stroke="currentColor" stroke-width="1.8"/><path d="m4 7 8 6 8-6" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </div>
             <h3>E-maily</h3>
             <p>Roztřiďte došlé poptávky a připravte odpovědi. Třeba potvrzení přijetí se může odeslat automaticky a nabídka počká na vaši kontrolu.</p>
           </article>
           <article class="card">
+            <div class="icon-box" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none"><rect x="3" y="4.5" width="18" height="16.5" rx="2.5" stroke="currentColor" stroke-width="1.8"/><path d="M3 9.5h18M8 2.5v4M16 2.5v4M8 14h3m2 0h3" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+            </div>
             <h3>Kalendář</h3>
             <p>Najděte termín bez kolizí a nechte si před schůzkou připravit související e-maily a podklady.</p>
           </article>
           <article class="card">
+            <div class="icon-box" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none"><path d="M12 20h9M16.5 3.5a2.12 2.12 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5Z" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </div>
             <h3>Poznámky a zápisy</h3>
             <p>Převádějte poznámky ze schůzek na stručné zápisy s úkoly, odpovědnými lidmi a termíny.</p>
           </article>
           <article class="card">
+            <div class="icon-box" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none"><path d="M3 7a2 2 0 0 1 2-2h4.5l2 2H19a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V7Z" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><path d="M8 13h8M8 16h5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+            </div>
             <h3>Dokumenty a soubory</h3>
             <p>Vytáhněte údaje z faktur do tabulky a najděte potřebné informace ve smlouvách nebo interních dokumentech.</p>
           </article>
           <article class="card">
+            <div class="icon-box" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none"><rect x="3" y="4" width="18" height="16" rx="2.5" stroke="currentColor" stroke-width="1.8"/><circle cx="8.5" cy="9.5" r="1.75" stroke="currentColor" stroke-width="1.8"/><path d="m21 15-4.5-4.5L7 20" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </div>
             <h3>Fotky</h3>
             <p>Roztřiďte fotky ze zakázek podle obsahu a dohledávejte v nich produktové snímky nebo dokumentaci z terénu.</p>
           </article>
           <article class="card">
+            <div class="icon-box" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none"><path d="M22 10 12 5 2 10l10 5 10-5Z" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><path d="M6 12v5c0 1.4 2.7 2.5 6 2.5s6-1.1 6-2.5v-5M22 10v6" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+            </div>
             <h3>Učení</h3>
             <p>Z interních návodů si připravte vysvětlení a cvičení pro zaučení nových kolegů. Při učení se ptejte na vlastní příklady.</p>
           </article>
           <article class="card">
+            <div class="icon-box" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none"><circle cx="11" cy="11" r="7" stroke="currentColor" stroke-width="1.8"/><path d="m20 20-3.8-3.8M8.5 11h5M11 8.5v5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+            </div>
             <h3>Rešerše</h3>
             <p>Srovnejte nabídky dodavatelů, ceny nebo konkurenci v jedné tabulce s odkazy na zdroje.</p>
           </article>
           <article class="card">
+            <div class="icon-box" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none"><path d="M18 8a6 6 0 1 0-12 0c0 7-3 8.5-3 8.5h18S18 15 18 8Z" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><path d="M10 20a2 2 0 0 0 4 0" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+            </div>
             <h3>Monitoring oboru</h3>
             <p>Dostávejte přehled relevantních veřejných zakázek, změn v cenících dodavatelů nebo důležitých zpráv z oboru.</p>
           </article>
           <article class="card">
+            <div class="icon-box" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none"><rect x="3" y="4" width="6" height="6" rx="1.5" stroke="currentColor" stroke-width="1.8"/><rect x="15" y="4" width="6" height="6" rx="1.5" stroke="currentColor" stroke-width="1.8"/><rect x="9" y="14" width="6" height="6" rx="1.5" stroke="currentColor" stroke-width="1.8"/><path d="M9 7h6M6 10v2a2 2 0 0 0 2 2h1M18 10v2a2 2 0 0 1-2 2h-1" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+            </div>
             <h3>Propojení systémů</h3>
             <p>Z nové objednávky v e-shopu založte záznam v tabulce nebo úkol pro kolegu bez ručního přepisování.</p>
           </article>
         </div>
-        <aside class="proof">
-          <h3>Jak AI používám ve vlastní práci</h3>
-          <p>AI mi v Gmailu třídí poštu a připravuje odpovědi. Pro denní přehled zpráv jsem postavil automatizaci, která vybírá podstatné novinky, porovnává shrnutí s původním zdrojem a posílá mi výsledek do Telegramu.</p>
+
+        <aside class="proof-panel">
+          <div class="proof-head">
+            <p class="eyebrow eyebrow-light">Z vlastní praxe</p>
+            <h3>Jak AI používám ve vlastní práci</h3>
+          </div>
+          <div class="proof-grid">
+            <div class="proof-item">
+              <div class="proof-flow" aria-hidden="true">
+                <span>Gmail</span>
+                <svg viewBox="0 0 16 16" fill="none"><path d="M3 8h10m-3.5-3.5L13 8l-3.5 3.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                <span>AI třídění</span>
+                <svg viewBox="0 0 16 16" fill="none"><path d="M3 8h10m-3.5-3.5L13 8l-3.5 3.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                <span>Návrh odpovědi</span>
+              </div>
+              <p>AI mi v Gmailu průběžně třídí poštu a připravuje odpovědi, takže místo procházení desítek vláken jen schválím nebo upravím hotový návrh.</p>
+            </div>
+            <div class="proof-item">
+              <div class="proof-flow" aria-hidden="true">
+                <span>Zdroje</span>
+                <svg viewBox="0 0 16 16" fill="none"><path d="M3 8h10m-3.5-3.5L13 8l-3.5 3.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                <span>Ověření faktů</span>
+                <svg viewBox="0 0 16 16" fill="none"><path d="M3 8h10m-3.5-3.5L13 8l-3.5 3.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                <span>Telegram</span>
+              </div>
+              <p>Pro denní přehled zpráv jsem postavil automatizaci, která vybírá podstatné novinky, porovnává shrnutí s původním zdrojem a posílá mi výsledek do Telegramu.</p>
+            </div>
+          </div>
         </aside>
       </div>
     </section>
 
     <section id="soukromi" class="band">
       <div class="wrap">
-        <h2>Nástroje podle vaší práce a dat</h2>
-        <p class="sub">Většinou začneme u osvědčených služeb a nástrojů, které už používáte. Kde hotové řešení nestačí, doplním vlastní propojení nebo nasadím open source.</p>
+        <div class="sec-head">
+          <p class="eyebrow">Přístup a ochrana dat</p>
+          <h2>Nástroje podle vaší práce a dat</h2>
+          <p class="sub">Většinou začneme u osvědčených služeb a nástrojů, které už používáte. Kde hotové řešení nestačí, doplním vlastní propojení nebo nasadím open source.</p>
+        </div>
         <div class="grid two">
-          <article class="card">
+          <article class="card card-split">
+            <div class="card-top">
+              <div class="icon-box" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none"><path d="M6.5 19h11a4.5 4.5 0 0 0 .9-8.9A6 6 0 0 0 6.8 8.3 4 4 0 0 0 6.5 19Z" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg>
+              </div>
+              <span class="tag">Rychlý start</span>
+            </div>
             <h3>Hotové služby a propojení</h3>
             <p>Podle úkolu vybereme službu jako ChatGPT, Claude nebo Gemini a podle potřeby ji propojíme s nástroji jako Google Workspace nebo Microsoft 365.</p>
             <ul class="ticks">
@@ -168,7 +324,13 @@
               <li>Přístupy jen k datům potřebným pro daný úkol</li>
             </ul>
           </article>
-          <article class="card card-accent">
+          <article class="card card-split card-accent">
+            <div class="card-top">
+              <div class="icon-box icon-box-strong" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none"><rect x="3" y="4" width="18" height="6.5" rx="2" stroke="currentColor" stroke-width="1.8"/><rect x="3" y="13.5" width="18" height="6.5" rx="2" stroke="currentColor" stroke-width="1.8"/><circle cx="7" cy="7.25" r="1" fill="currentColor"/><circle cx="7" cy="16.75" r="1" fill="currentColor"/><path d="M11 7.25h6M11 16.75h6" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+              </div>
+              <span class="tag tag-accent">Plná kontrola</span>
+            </div>
             <h3>Open source a vlastní řešení</h3>
             <p>Když potřebujete vlastní integraci nebo chcete vybraná data zpracovávat interně, můžu nasadit otevřené nástroje u vás nebo potřebnou část naprogramovat.</p>
             <ul class="ticks">
@@ -178,85 +340,205 @@
             </ul>
           </article>
         </div>
-        <p class="rule">Společně nastavíme, co může běžet samo a kdy má přijít žádost o schválení. Potvrzení přijetí poptávky může odcházet automaticky, cenová nabídka může čekat na kontrolu.</p>
+        <div class="rule-banner">
+          <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 3 4 6.5v5c0 5 3.4 8.7 8 10 4.6-1.3 8-5 8-10v-5L12 3Z" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><path d="m9 12 2 2 4-4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          <p>Společně nastavíme, co může běžet samo a kdy má přijít žádost o schválení. Potvrzení přijetí poptávky může odcházet automaticky, cenová nabídka může čekat na kontrolu.</p>
+        </div>
       </div>
     </section>
 
     <section id="jak">
       <div class="wrap">
-        <h2>Jak to probíhá</h2>
+        <div class="sec-head">
+          <p class="eyebrow">Postup spolupráce</p>
+          <h2>Jak to probíhá</h2>
+        </div>
         <ol class="steps">
-          <li><strong>Hovor zdarma.</strong> Řeknete mi, co vás zdržuje a jaké nástroje používáte.</li>
-          <li><strong>Návrh.</strong> Vybereme konkrétní úkoly a nástroje. Cenu vám řeknu předem.</li>
-          <li><strong>Nastavení.</strong> Nástroje nastavím a propojím. Ověříme je na vašich skutečných úkolech.</li>
-          <li><strong>Zaučení.</strong> Procvičíme zadávání úkolů, kontrolu výstupů a úpravy nastavení. Dostanete stručný návod.</li>
-          <li><strong>Péče.</strong> Podle domluvy pomůžu s aktualizacemi, úpravami a dalšími automatizacemi.</li>
+          <li>
+            <span class="step-num" aria-hidden="true">01</span>
+            <strong>Hovor zdarma</strong>
+            <p>Řeknete mi, co vás zdržuje a jaké nástroje používáte.</p>
+          </li>
+          <li>
+            <span class="step-num" aria-hidden="true">02</span>
+            <strong>Návrh</strong>
+            <p>Vybereme konkrétní úkoly a nástroje. Cenu vám řeknu předem.</p>
+          </li>
+          <li>
+            <span class="step-num" aria-hidden="true">03</span>
+            <strong>Nastavení</strong>
+            <p>Nástroje nastavím a propojím. Ověříme je na vašich skutečných úkolech.</p>
+          </li>
+          <li>
+            <span class="step-num" aria-hidden="true">04</span>
+            <strong>Zaučení</strong>
+            <p>Procvičíme zadávání úkolů, kontrolu výstupů a úpravy nastavení. Dostanete stručný návod.</p>
+          </li>
+          <li>
+            <span class="step-num" aria-hidden="true">05</span>
+            <strong>Péče</strong>
+            <p>Podle domluvy pomůžu s aktualizacemi, úpravami a dalšími automatizacemi.</p>
+          </li>
         </ol>
       </div>
     </section>
 
     <section id="sluzby" class="band">
       <div class="wrap">
-        <h2>Služby</h2>
+        <div class="sec-head">
+          <p class="eyebrow">Spolupráce</p>
+          <h2>Služby</h2>
+        </div>
         <div class="grid three">
           <article class="card">
+            <div class="card-top">
+              <div class="icon-box" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="9" stroke="currentColor" stroke-width="1.8"/><path d="m15.5 8.5-2.2 5.3-5.3 2.2 2.2-5.3 5.3-2.2Z" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg>
+              </div>
+              <span class="tag">Zaškolení</span>
+            </div>
             <h3>Konzultace a praktické zaučení</h3>
             <p>Na vašich úkolech si ukážeme, jak AI zadávat práci, ověřovat výstupy a vybírat vhodné nástroje. Odnesete si postupy k samostatnému použití.</p>
           </article>
-          <article class="card">
+          <article class="card card-accent">
+            <div class="card-top">
+              <div class="icon-box icon-box-strong" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none"><path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.1-3.1a5.5 5.5 0 0 1-7.4 7.4L7 20a2.1 2.1 0 0 1-3-3l6.4-6.4a5.5 5.5 0 0 1 7.4-7.4l-3.1 3.1Z" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg>
+              </div>
+              <span class="tag tag-accent">Na míru</span>
+            </div>
             <h3>Nastavení na míru</h3>
             <p>Nastavím AI nástroje a automatizace, propojím je s vašimi systémy a ukážu vám, jak je používat a spravovat.</p>
           </article>
           <article class="card">
+            <div class="card-top">
+              <div class="icon-box" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none"><path d="M21 12a9 9 0 0 1-15.4 6.4M3 12a9 9 0 0 1 15.4-6.4M18 3v3.5h-3.5M6 21v-3.5h3.5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+              </div>
+              <span class="tag">Průběžně</span>
+            </div>
             <h3>Měsíční péče</h3>
             <p>Pomůžu vám udržovat zavedené postupy, řešit změny v nástrojích a přidávat další automatizace podle toho, co potřebujete.</p>
           </article>
         </div>
-        <p class="rule">Krátký úvodní hovor je zdarma. Cenu řeknu vždy předem, podle rozsahu. Žádné skryté poplatky.</p>
+        <div class="rule-banner">
+          <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="12" cy="12" r="9" stroke="currentColor" stroke-width="1.8"/><path d="m9 12 2 2 4-4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          <p>Krátký úvodní hovor je zdarma. Cenu řeknu vždy předem, podle rozsahu. Žádné skryté poplatky.</p>
+        </div>
       </div>
     </section>
 
     <section id="proc-ja">
       <div class="wrap two-col">
-        <div>
+        <div class="about-copy">
+          <p class="eyebrow">O mně</p>
           <h2>Kdo vám s AI pomůže</h2>
           <p>Jmenuji se <strong>Roman Žydyk</strong>. Víc než šest let se živím programováním a prací s daty. AI používám každý den a nové nástroje zkouším na vlastních projektech.</p>
           <p>Můžu vám ukázat, jak AI začít používat, i navrhnout a postavit vlastní propojení nebo nasazení na vašem serveru.</p>
-          <p><a href="https://romanzdk.com/">Další projekty a zkušenosti na romanzdk.com</a></p>
+          <ul class="facts">
+            <li>
+              <strong>6+ let</strong>
+              <span>programování a data</span>
+            </li>
+            <li>
+              <strong>Každodenní praxe</strong>
+              <span>vlastní AI automatizace</span>
+            </li>
+            <li>
+              <strong>Cloud i server</strong>
+              <span>od nástrojů po kód</span>
+            </li>
+          </ul>
+          <p class="about-link">
+            <a class="ext-link" href="https://romanzdk.com/">
+              Další projekty a zkušenosti na romanzdk.com
+              <svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M6 14 14 6m0 0H7.5M14 6v6.5" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </a>
+          </p>
         </div>
+
         <aside id="stack" class="card stack-card">
+          <div class="card-top">
+            <div class="icon-box icon-box-strong" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none"><rect x="4" y="4" width="16" height="16" rx="3" stroke="currentColor" stroke-width="1.8"/><rect x="9" y="9" width="6" height="6" rx="1" stroke="currentColor" stroke-width="1.8"/><path d="M9 1v3M15 1v3M9 20v3M15 20v3M1 9h3M1 15h3M20 9h3M20 15h3" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+            </div>
+            <span class="tag tag-accent">Interaktivní přehled</span>
+          </div>
           <h2>Můj AI stack</h2>
           <p>V interaktivním přehledu najdete nástroje, které používám a zkouším při programování, práci s daty i automatizaci.</p>
-          <a class="btn btn-ghost" href="https://romanzdk.github.io/my-ai-stack/#s=fZPJbtwwDED_hWcLmAUNCn9Gr0UPtMx41EiUQFF13SD_Hkwms3hSztXvkeLmV2Do4UdOyNDBAD1ABxV62G12T267c5s9dKDQ_3wFgX7TQYAefMQ2kvN5JOigQQ8jvHW3hu4f0QNJoupwIlZDyYX4JsNwh2srJCXPJNVIUDIviiEaWPTFCoy4zBKmg7rkiyUtI7IG7zB8GvKfBiQ3JTFSUKQ_xBGHamSYQy3inmOerTEGHuuxUIOf1mRk9wfUqahBR6JSiV6s4DzS3xX7-Nqk5mO7J_FUUgd0PqfN_qIycvYR54t8lb6tVn4e5ZD1q7vdfrp6cVOLGjyuilBYx5zdgoXEx1BWthj2x7UmSlkWu8Ub32fWwI0ezOMqD4KBVVrVu8rPQszTcxAyKH9nKw55mgTL4QGvKajFj7N3Mw0tWAmCUozJoP9OP8gVDasTcAMyMhrGVNSFhBMZPIXxd27CtBiv1yz3l3BBjbP1rCDnaBUluHj8uqZfb-8">Otevřít můj AI stack <span aria-hidden="true">↗</span></a>
+          <div class="stack-pills" aria-hidden="true">
+            <span>Claude</span>
+            <span>ChatGPT</span>
+            <span>Gemini</span>
+            <span>Automatizace</span>
+            <span>Lokální modely</span>
+            <span>Data &amp; kód</span>
+          </div>
+          <a class="btn btn-primary stack-btn" href="https://romanzdk.github.io/my-ai-stack/#s=fZPJbtwwDED_hWcLmAUNCn9Gr0UPtMx41EiUQFF13SD_Hkwms3hSztXvkeLmV2Do4UdOyNDBAD1ABxV62G12T267c5s9dKDQ_3wFgX7TQYAefMQ2kvN5JOigQQ8jvHW3hu4f0QNJoupwIlZDyYX4JsNwh2srJCXPJNVIUDIviiEaWPTFCoy4zBKmg7rkiyUtI7IG7zB8GvKfBiQ3JTFSUKQ_xBGHamSYQy3inmOerTEGHuuxUIOf1mRk9wfUqahBR6JSiV6s4DzS3xX7-Nqk5mO7J_FUUgd0PqfN_qIycvYR54t8lb6tVn4e5ZD1q7vdfrp6cVOLGjyuilBYx5zdgoXEx1BWthj2x7UmSlkWu8Ub32fWwI0ezOMqD4KBVVrVu8rPQszTcxAyKH9nKw55mgTL4QGvKajFj7N3Mw0tWAmCUozJoP9OP8gVDasTcAMyMhrGVNSFhBMZPIXxd27CtBiv1yz3l3BBjbP1rCDnaBUluHj8uqZfb-8">
+            Otevřít můj AI stack
+            <svg class="btn-ico" viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M6 14 14 6m0 0H7.5M14 6v6.5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </a>
         </aside>
       </div>
     </section>
 
-    <section id="otazky">
+    <section id="otazky" class="band faq-section">
       <div class="wrap narrow">
-        <h2>Časté otázky</h2>
-        <details><summary>Musím umět s AI nebo programovat?</summary><p>Stačí běžná práce s počítačem. Ukážu vám základy na vašich úkolech a projdeme, jak si nástroje sami nastavit a spravovat.</p></details>
-        <details><summary>Co rozhoduje o ochraně mých dat?</summary><p>Projdeme, ke kterým datům nástroje potřebují přístup a jak s nimi vybraná služba nakládá. Pokud mají vybraná data zůstat u vás, můžeme pro ně zvolit místní řešení bez cloudových služeb.</p></details>
-        <details><summary>Kolik to stojí?</summary><p>Krátký úvodní hovor je zdarma. Cenu práce i případné další náklady na licence nebo provoz si řekneme předem.</p></details>
-        <details><summary>Může AI pracovat automaticky?</summary><p>Ano, pokud to používané nástroje umožňují. Společně určíte, co může běžet automaticky a které kroky vyžadují kontrolu, třeba odeslání závazné nabídky.</p></details>
-        <details><summary>Funguje to s Gmailem, Outlookem nebo Seznamem?</summary><p>Gmail i Outlook se dají propojit přímo řadou nástrojů. U Seznamu a dalších schránek záleží na tom, co potřebujete dělat a jaké propojení schránka umožňuje.</p></details>
-        <details><summary>Přijedete osobně?</summary><p>V Praze a ve Středočeském kraji ano. Jinde po Česku se spojíme online.</p></details>
+        <div class="sec-head">
+          <p class="eyebrow">Než mi napíšete</p>
+          <h2>Časté otázky</h2>
+        </div>
+        <div class="faq-list">
+          <details>
+            <summary>Musím umět s AI nebo programovat?<span class="faq-chevron" aria-hidden="true"><svg viewBox="0 0 20 20" fill="none"><path d="m5.5 7.5 4.5 5 4.5-5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span></summary>
+            <p>Stačí běžná práce s počítačem. Ukážu vám základy na vašich úkolech a projdeme, jak si nástroje sami nastavit a spravovat.</p>
+          </details>
+          <details>
+            <summary>Co rozhoduje o ochraně mých dat?<span class="faq-chevron" aria-hidden="true"><svg viewBox="0 0 20 20" fill="none"><path d="m5.5 7.5 4.5 5 4.5-5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span></summary>
+            <p>Projdeme, ke kterým datům nástroje potřebují přístup a jak s nimi vybraná služba nakládá. Pokud mají vybraná data zůstat u vás, můžeme pro ně zvolit místní řešení bez cloudových služeb.</p>
+          </details>
+          <details>
+            <summary>Kolik to stojí?<span class="faq-chevron" aria-hidden="true"><svg viewBox="0 0 20 20" fill="none"><path d="m5.5 7.5 4.5 5 4.5-5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span></summary>
+            <p>Krátký úvodní hovor je zdarma. Cenu práce i případné další náklady na licence nebo provoz si řekneme předem.</p>
+          </details>
+          <details>
+            <summary>Může AI pracovat automaticky?<span class="faq-chevron" aria-hidden="true"><svg viewBox="0 0 20 20" fill="none"><path d="m5.5 7.5 4.5 5 4.5-5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span></summary>
+            <p>Ano, pokud to používané nástroje umožňují. Společně určíte, co může běžet automaticky a které kroky vyžadují kontrolu, třeba odeslání závazné nabídky.</p>
+          </details>
+          <details>
+            <summary>Funguje to s Gmailem, Outlookem nebo Seznamem?<span class="faq-chevron" aria-hidden="true"><svg viewBox="0 0 20 20" fill="none"><path d="m5.5 7.5 4.5 5 4.5-5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span></summary>
+            <p>Gmail i Outlook se dají propojit přímo řadou nástrojů. U Seznamu a dalších schránek záleží na tom, co potřebujete dělat a jaké propojení schránka umožňuje.</p>
+          </details>
+          <details>
+            <summary>Přijedete osobně?<span class="faq-chevron" aria-hidden="true"><svg viewBox="0 0 20 20" fill="none"><path d="m5.5 7.5 4.5 5 4.5-5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span></summary>
+            <p>V Praze a ve Středočeském kraji ano. Jinde po Česku se spojíme online.</p>
+          </details>
+        </div>
       </div>
     </section>
 
-    <section id="kontakt" class="cta">
-      <div class="wrap narrow">
-        <h2>Napište mi, co vás zdržuje</h2>
-        <p>Stačí pár vět: čím se živíte, co vám bere nejvíc času a jaké nástroje používáte (Gmail, Outlook, tabulky…). Ozvu se a domluvíme krátký úvodní hovor zdarma.</p>
-        <button type="button" class="btn btn-light js-mail" data-subject="Osm rukou – konzultace">Napište mi</button>
+    <section id="kontakt" class="cta-wrap">
+      <div class="wrap">
+        <div class="cta-card">
+          <p class="eyebrow eyebrow-light">První krok</p>
+          <h2>Napište mi, co vás zdržuje</h2>
+          <p>Stačí pár vět: čím se živíte, co vám bere nejvíc času a jaké nástroje používáte (Gmail, Outlook, tabulky…). Ozvu se a domluvíme krátký úvodní hovor zdarma.</p>
+          <button type="button" class="btn btn-light js-mail" data-subject="Osm rukou – konzultace">
+            <svg class="btn-ico" viewBox="0 0 20 20" fill="none" aria-hidden="true"><rect x="2.5" y="4.5" width="15" height="11" rx="2" stroke="currentColor" stroke-width="1.7"/><path d="M3.5 5.8 10 10.6l6.5-4.8" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg>
+            Napište mi
+          </button>
+        </div>
       </div>
     </section>
   </main>
 
   <footer class="foot">
-    <div class="wrap">
-      <p><strong>Osm rukou</strong> · Roman Žydyk, IČO 09680357, místo podnikání č. p. 380, 257 24 Chocerady, zapsán v živnostenském rejstříku (Městský úřad Benešov)</p>
-      <p><a href="ochrana-udaju.html">Ochrana osobních údajů</a> · <button type="button" class="js-mail linkish" data-subject="Osm rukou">E-mail</button></p>
+    <div class="wrap foot-in">
+      <div class="foot-brand">
+        <img src="favicon.svg" alt="" width="24" height="24">
+        <p><strong>Osm rukou</strong> · Roman Žydyk, IČO 09680357, místo podnikání č. p. 380, 257 24 Chocerady, zapsán v živnostenském rejstříku (Městský úřad Benešov)</p>
+      </div>
+      <p class="foot-links"><a href="ochrana-udaju.html">Ochrana osobních údajů</a> · <a href="https://romanzdk.com/">romanzdk.com</a> · <button type="button" class="js-mail linkish" data-subject="Osm rukou">E-mail</button></p>
     </div>
   </footer>
   <script type="module" src="mail.js"></script>
