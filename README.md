@@ -1,6 +1,6 @@
 # Osm rukou
 
-Web [osmrukou.cz](https://osmrukou.cz): nastavení osobních AI asistentů na míru pro OSVČ a malé firmy.
+Web [osmrukou.cz](https://osmrukou.cz): praktické zaučení, výběr a nastavení AI nástrojů a automatizací pro OSVČ a malé firmy.
 
 Statický web bez build kroku (HTML + CSS + malý `mail.js`), hostovaný na GitHub Pages s vlastní doménou (`CNAME`).
 
