@@ -1,0 +1,18 @@
+# Osm rukou
+
+Web [osmrukou.cz](https://osmrukou.cz): nastavení osobních AI asistentů na míru pro OSVČ a malé firmy.
+
+Statický web bez build kroku (HTML + CSS + malý `mail.js`), hostovaný na GitHub Pages s vlastní doménou (`CNAME`).
+
+## Lokálně
+
+```sh
+python3 -m http.server 8000
+```
+
+## Zásady
+
+- Žádné cizí skripty, fonty ani cookies. Písmo Plus Jakarta Sans je v `fonts/` (OFL).
+- E-mail je v `mail.js` rozdělený, aby ho nesbíraly roboty. Tlačítka mají třídu `js-mail` a `data-subject`.
+- Ceny na webu zatím nejsou.
+- Návrh webu a rozhodnutí: [docs/navrh.md](docs/navrh.md).

@@ -1,0 +1,282 @@
+<!doctype html>
+<html lang="cs">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Osm rukou – osobní AI asistent na míru pro OSVČ a malé firmy</title>
+  <meta name="description" content="Nastavím vám AI asistenta, který převezme e-maily, kalendář, poznámky, dokumenty a rešerše. Pro OSVČ a malé firmy, v cloudu i soukromě na vašem serveru. Praha, Středočeský kraj a online.">
+  <link rel="canonical" href="https://osmrukou.cz/">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="cs_CZ">
+  <meta property="og:url" content="https://osmrukou.cz/">
+  <meta property="og:title" content="Osm rukou – osobní AI asistent na míru">
+  <meta property="og:description" content="Agendu, na kterou nemáte čas, převezme AI asistent. Nastavím ho na míru vám a vaší firmě.">
+  <meta name="theme-color" content="#16243a">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; font-src 'self'; img-src 'self' data:; object-src 'none'; base-uri 'none'; form-action 'none'">
+  <link rel="preload" href="fonts/jakarta-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="style.css">
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"ProfessionalService","name":"Osm rukou","url":"https://osmrukou.cz/","description":"Nastavení osobních AI asistentů na míru pro OSVČ a malé firmy: e-maily, kalendář, poznámky, dokumenty, rešerše a propojení systémů.","founder":{"@type":"Person","name":"Roman Žydyk"},"areaServed":[{"@type":"AdministrativeArea","name":"Praha"},{"@type":"AdministrativeArea","name":"Středočeský kraj"},{"@type":"Country","name":"Česká republika"}],"inLanguage":"cs"}</script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[
+    {"@type":"Question","name":"Musím umět s AI nebo programovat?","acceptedAnswer":{"@type":"Answer","text":"Ne. Všechno nastavím já a ukážu vám, jak s asistentem pracovat. Stačí, když umíte napsat zprávu."}},
+    {"@type":"Question","name":"Jsou moje data v bezpečí?","acceptedAnswer":{"@type":"Answer","text":"Asistent dostane jen přístupy, které nutně potřebuje. U cloudových služeb vypneme použití vašich dat pro trénink. Když nechcete data posílat ven vůbec, postavím asistenta soukromě na vašem serveru nebo počítači."}},
+    {"@type":"Question","name":"Kolik to stojí?","acceptedAnswer":{"@type":"Answer","text":"Záleží na rozsahu. Cenu vám řeknu vždy předem, po krátkém hovoru. K tomu obvykle platíte měsíční předplatné AI služby přímo jejímu poskytovateli."}},
+    {"@type":"Question","name":"Co když asistent udělá chybu?","acceptedAnswer":{"@type":"Answer","text":"Kroky, které nejdou vrátit (odeslání e-mailu, platba, smazání), nastavím tak, že je vždy schvalujete vy. Asistent připraví, vy potvrdíte."}},
+    {"@type":"Question","name":"Funguje to s Gmailem, Outlookem nebo Seznamem?","acceptedAnswer":{"@type":"Answer","text":"Ano. S Google Workspace i Microsoft 365 a s ostatními schránkami přes IMAP, třeba se Seznamem."}},
+    {"@type":"Question","name":"Přijedete osobně?","acceptedAnswer":{"@type":"Answer","text":"V Praze a ve Středočeském kraji ano. Jinde po celé republice pracujeme online přes videohovor."}}
+  ]}</script>
+</head>
+<body>
+  <a class="skip" href="#obsah">Přeskočit na obsah</a>
+  <header class="top">
+    <div class="wrap top-in">
+      <a class="brand" href="./"><img src="favicon.svg" alt="" width="36" height="36"> Osm rukou</a>
+      <nav aria-label="Hlavní">
+        <a href="#co-zvladne">Co zvládne</a>
+        <a href="#soukromi">Soukromí</a>
+        <a href="#sluzby">Služby</a>
+        <a href="#proc-ja">Proč já</a>
+        <button type="button" class="btn btn-small js-mail" data-subject="Osm rukou – konzultace">Napsat mi</button>
+      </nav>
+    </div>
+  </header>
+
+  <main id="obsah">
+    <section class="hero">
+      <div class="wrap hero-in">
+        <div>
+          <p class="kicker">Osobní AI asistent pro OSVČ a malé firmy</p>
+          <h1>Agendu, na kterou nemáte čas, převezme AI asistent.</h1>
+          <p class="lead">Nastavím ho na míru vám a vaší firmě. Roztřídí e-maily, hlídá kalendář, sepíše poznámky, uklidí dokumenty a dohledá, co potřebujete. V cloudu, nebo soukromě na vašem serveru.</p>
+          <div class="actions">
+            <button type="button" class="btn btn-primary js-mail" data-subject="Osm rukou – konzultace">Domluvit konzultaci</button>
+            <a class="btn btn-ghost" href="#co-zvladne">Co asistent zvládne</a>
+          </div>
+          <p class="note">Osobně v Praze a ve Středočeském kraji, online kdekoli v Česku.</p>
+        </div>
+        <div class="hero-card" aria-hidden="true">
+          <p class="chat-label">Ranní zpráva od asistenta, 7:30</p>
+          <div class="bubble">
+            <p><strong>Dobré ráno.</strong> Dnes vás čeká:</p>
+            <ul>
+              <li>10:00 schůzka s panem Novákem. Podklady jsem dal do složky.</li>
+              <li>3 e-maily čekají na odpověď. Koncepty jsou připravené.</li>
+              <li>Faktura od dodavatele je splatná zítra.</li>
+              <li>Na Sreality je nový byt podle vašeho hlídání.</li>
+            </ul>
+          </div>
+          <div class="bubble me"><p>Díky. Novákovi pošli ten koncept, zbytek odpoledne.</p></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="band">
+      <div class="wrap">
+        <h2>Pro koho to je</h2>
+        <div class="grid three">
+          <article class="card">
+            <h3>OSVČ</h3>
+            <p>Děláte všechno sami: zakázky, e-maily, faktury, termíny. Asistent vezme rutinu a vám zbude čas na práci, která vás živí.</p>
+          </article>
+          <article class="card">
+            <h3>Majitelé malých firem</h3>
+            <p>Nemáte asistentku ani IT oddělení. Propojím vaše nástroje tak, aby se data nepřepisovala ručně a nic nezapadlo.</p>
+          </article>
+          <article class="card">
+            <h3>Manažeři</h3>
+            <p>Plný kalendář a stovky e-mailů. Asistent připraví podklady na schůzky, shrne vlákna a hlídá, co jste komu slíbili.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="co-zvladne">
+      <div class="wrap">
+        <h2>Co za vás asistent zvládne</h2>
+        <p class="sub">Pár příkladů. Každý asistent je jiný, nastavíme ho podle toho, co vás nejvíc zdržuje.</p>
+        <div class="grid three">
+          <article class="card">
+            <h3><span class="ico" aria-hidden="true">✉️</span> E-maily</h3>
+            <p>Roztřídí poštu, shrne, co je důležité, a připraví koncepty odpovědí. Odeslání schvalujete vy.</p>
+          </article>
+          <article class="card">
+            <h3><span class="ico" aria-hidden="true">📅</span> Kalendář</h3>
+            <p>Najde volný termín, ohlídá kolize a před schůzkou připomene, co si připravit.</p>
+          </article>
+          <article class="card">
+            <h3><span class="ico" aria-hidden="true">📝</span> Poznámky a zápisy</h3>
+            <p>Z hlasové zprávy nebo nahrávky schůzky udělá zápis s úkoly a termíny.</p>
+          </article>
+          <article class="card">
+            <h3><span class="ico" aria-hidden="true">📂</span> Dokumenty a soubory</h3>
+            <p>Roztřídí faktury, smlouvy a účtenky, pojmenuje je a najde, co zrovna hledáte.</p>
+          </article>
+          <article class="card">
+            <h3><span class="ico" aria-hidden="true">📷</span> Fotky</h3>
+            <p>Uklidí tisíce fotek a najde je podle obsahu: „účtenka z tankování v říjnu“.</p>
+          </article>
+          <article class="card">
+            <h3><span class="ico" aria-hidden="true">🎓</span> Učení</h3>
+            <p>Vysvětlí nové téma vaším jazykem, shrne knihu nebo kurz a vyzkouší vás z něj.</p>
+          </article>
+          <article class="card">
+            <h3><span class="ico" aria-hidden="true">🔎</span> Rešerše</h3>
+            <p>Porovná dodavatele, ceny nebo konkurenci a ke každé informaci přidá zdroj.</p>
+          </article>
+          <article class="card">
+            <h3><span class="ico" aria-hidden="true">🔔</span> Hlídání</h3>
+            <p>Hlídá inzeráty, ceny, nové zakázky nebo novinky z oboru a ozve se, jen když je co hlásit.</p>
+          </article>
+          <article class="card">
+            <h3><span class="ico" aria-hidden="true">🔗</span> Propojení systémů</h3>
+            <p>Faktury, tabulky, CRM, e-shop. Data mezi nimi přenese sám, bez ručního přepisování.</p>
+          </article>
+        </div>
+        <div class="proof">
+          <h3>Co mi asistent dělá každý den</h3>
+          <p>Nejsou to jen teorie. Sám používám asistenta, který mi do Telegramu posílá ranní přehled novinek, třídí Gmail a chystá koncepty odpovědí (sám nic neodešle), hlídá inzeráty aut, pomáhá mi prodávat na Bazoši, ovládá chytrou domácnost a hlídá zálohy serveru.</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="soukromi" class="band">
+      <div class="wrap">
+        <h2>Cloud, nebo soukromě u vás</h2>
+        <p class="sub">Vyberete si podle toho, jak citlivá data máte. Poradím, co dává smysl.</p>
+        <div class="grid two">
+          <article class="card">
+            <h3>Cloudový asistent</h3>
+            <p>Postavený na službách jako ChatGPT, Claude nebo Gemini. Rychlý start a nízké náklady.</p>
+            <ul class="ticks">
+              <li>Bez vlastního serveru, rychlý start</li>
+              <li>Vypneme použití vašich dat pro trénink</li>
+              <li>Funguje v mobilu i v počítači</li>
+            </ul>
+          </article>
+          <article class="card card-accent">
+            <h3>Soukromý asistent</h3>
+            <p>Běží na vašem serveru nebo počítači ve firmě. Pro advokáty, účetní, lékaře a všechny, kdo pracují s citlivými daty.</p>
+            <ul class="ticks">
+              <li>Data neopouští vaši firmu</li>
+              <li>Otevřené modely bez měsíčních licencí za uživatele</li>
+              <li>Server nastavím, zabezpečím a zálohuji</li>
+            </ul>
+          </article>
+        </div>
+        <p class="rule">Platí vždy: asistent dostane jen přístupy, které nutně potřebuje. Nic, co nejde vrátit (odeslání, platba, smazání), neudělá bez vašeho souhlasu.</p>
+      </div>
+    </section>
+
+    <section id="jak">
+      <div class="wrap">
+        <h2>Jak to probíhá</h2>
+        <ol class="steps">
+          <li><strong>Hovor.</strong> Řeknete mi, co vás zdržuje a jaké nástroje používáte.</li>
+          <li><strong>Návrh.</strong> Ukážu, co se vyplatí svěřit asistentovi, a řeknu cenu předem.</li>
+          <li><strong>Nastavení.</strong> Asistenta nastavím a propojím. Vyzkoušíme ho na vašich skutečných úkolech.</li>
+          <li><strong>Zaučení.</strong> Ukážu vám, jak s ním mluvit a jak ho upravit, a předám návod.</li>
+          <li><strong>Péče.</strong> Když chcete, hlídám ho dál, ladím a přidávám nové schopnosti.</li>
+        </ol>
+      </div>
+    </section>
+
+    <section id="sluzby" class="band">
+      <div class="wrap">
+        <h2>Služby</h2>
+        <div class="grid three">
+          <article class="card">
+            <h3>Konzultace</h3>
+            <p>Projdeme vaši práci a najdeme, kde vám AI ušetří nejvíc času. Odnesete si konkrétní plán, který můžete udělat i sami.</p>
+          </article>
+          <article class="card">
+            <h3>Nastavení na míru</h3>
+            <p>Asistenta vám nastavím, propojím s vašimi nástroji, vyzkoušíme ho a zaučím vás. Osobně nebo online.</p>
+          </article>
+          <article class="card">
+            <h3>Měsíční péče</h3>
+            <p>AI se mění každý měsíc. Hlídám, aby asistent fungoval, ladím ho a přidávám nové věci, když přijdou.</p>
+          </article>
+        </div>
+        <p class="rule">Cenu řeknu vždy předem, podle rozsahu. Žádné skryté poplatky.</p>
+      </div>
+    </section>
+
+    <section id="proc-ja">
+      <div class="wrap two-col">
+        <div>
+          <h2>Proč já</h2>
+          <p>Jmenuji se <strong>Roman Žydyk</strong>. Víc než 6 let se živím programováním a prací s daty. AI asistenty používám každý den v práci i doma a nové nástroje zkouším hned, jak vyjdou.</p>
+          <ul class="ticks">
+            <li><strong>Early adopter.</strong> Co doporučím, mám sám vyzkoušené. Co nefunguje, vám rovnou řeknu.</li>
+            <li><strong>Pořád se učím.</strong> AI se mění každý týden, sleduji to za vás.</li>
+            <li><strong>Umím propojit systémy.</strong> Nejsem jen poradce s prezentací. Asistenta napojím na e-mail, kalendář, tabulky i firemní systémy.</li>
+            <li><strong>Cloud i vlastní server.</strong> Postavím asistenta i tam, kam se data posílat nesmí.</li>
+          </ul>
+        </div>
+        <div class="card">
+          <h3>Proč „osm rukou“</h3>
+          <p>Chobotnice má osm chapadel a každé zvládá něco jiného. Dobrý asistent je stejný: zatímco vy děláte svou práci, on vyřizuje poštu, hlídá termíny a dohledává informace.</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="stack" class="band">
+      <div class="wrap">
+        <h2>Můj AI stack</h2>
+        <p class="sub">Co používám a co jsem vyzkoušel. Pro klienty vybírám z toho, co se mi osvědčilo.</p>
+        <div class="grid two">
+          <article class="card">
+            <h3>Používám denně</h3>
+            <dl class="stack">
+              <dt>Claude Code, T3 Code</dt><dd>AI programátoři, se kterými stavím asistenty a automatizace</dd>
+              <dt>Hermes Agent</dt><dd>můj osobní asistent v Telegramu: paměť, ranní přehledy, hlídání, e-maily</dd>
+              <dt>Hindsight</dt><dd>sdílená paměť všech mých asistentů, na vlastním serveru</dd>
+              <dt>Pydantic AI</dt><dd>stavba vlastních asistentů na míru</dd>
+              <dt>OpenRouter</dt><dd>přístup k desítkám AI modelů s nastavenou ochranou dat</dd>
+            </dl>
+          </article>
+          <article class="card">
+            <h3>Vyzkoušel jsem</h3>
+            <dl class="stack">
+              <dt>Programování</dt><dd>OpenCode, Codex, Cursor, continue.dev</dd>
+              <dt>Osobní asistenti</dt><dd>NanoClaw, OpenBot</dd>
+              <dt>Automatizace a agenti</dt><dd>n8n, Paperclip, Multica, LangGraph</dd>
+              <dt>Soukromé nasazení</dt><dd>Open WebUI, LiteLLM</dd>
+              <dt>Měření kvality</dt><dd>Braintrust, Logfire</dd>
+            </dl>
+          </article>
+        </div>
+        <p class="note">Podrobný přehled s mými poznámkami: <a href="https://romanzdk.com/ai/tools/">romanzdk.com/ai/tools</a></p>
+      </div>
+    </section>
+
+    <section id="otazky">
+      <div class="wrap narrow">
+        <h2>Časté otázky</h2>
+        <details><summary>Musím umět s AI nebo programovat?</summary><p>Ne. Všechno nastavím já a ukážu vám, jak s asistentem pracovat. Stačí, když umíte napsat zprávu.</p></details>
+        <details><summary>Jsou moje data v bezpečí?</summary><p>Asistent dostane jen přístupy, které nutně potřebuje. U cloudových služeb vypneme použití vašich dat pro trénink. Když nechcete data posílat ven vůbec, postavím asistenta soukromě na vašem serveru nebo počítači.</p></details>
+        <details><summary>Kolik to stojí?</summary><p>Záleží na rozsahu. Cenu vám řeknu vždy předem, po krátkém hovoru. K tomu obvykle platíte měsíční předplatné AI služby přímo jejímu poskytovateli.</p></details>
+        <details><summary>Co když asistent udělá chybu?</summary><p>Kroky, které nejdou vrátit (odeslání e-mailu, platba, smazání), nastavím tak, že je vždy schvalujete vy. Asistent připraví, vy potvrdíte.</p></details>
+        <details><summary>Funguje to s Gmailem, Outlookem nebo Seznamem?</summary><p>Ano. S Google Workspace i Microsoft 365 a s ostatními schránkami přes IMAP, třeba se Seznamem.</p></details>
+        <details><summary>Přijedete osobně?</summary><p>V Praze a ve Středočeském kraji ano. Jinde po celé republice pracujeme online přes videohovor.</p></details>
+      </div>
+    </section>
+
+    <section id="kontakt" class="cta">
+      <div class="wrap narrow">
+        <h2>Napište mi, co vás zdržuje</h2>
+        <p>Stačí pár vět: čím se živíte, co vám bere nejvíc času a jaké nástroje používáte (Gmail, Outlook, tabulky…). Ozvu se a domluvíme krátký hovor.</p>
+        <button type="button" class="btn btn-light js-mail" data-subject="Osm rukou – konzultace">Napsat e-mail</button>
+      </div>
+    </section>
+  </main>
+
+  <footer class="foot">
+    <div class="wrap">
+      <p><strong>Osm rukou</strong> · Roman Žydyk, IČO 09680357, místo podnikání č. p. 380, 257 24 Chocerady, zapsán v živnostenském rejstříku (Městský úřad Benešov)</p>
+      <p><a href="ochrana-udaju.html">Ochrana osobních údajů</a> · <button type="button" class="js-mail linkish" data-subject="Osm rukou">E-mail</button></p>
+    </div>
+  </footer>
+  <script type="module" src="mail.js"></script>
+</body>
+</html>
