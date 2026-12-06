@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Ochrana osobních údajů – Osm rukou</title>
   <meta name="description" content="Jak Osm rukou zpracovává osobní údaje návštěvníků webu a lidí, kteří mi napíšou.">
-  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; font-src 'self'; img-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://static.cloudflareinsights.com; connect-src https://cloudflareinsights.com; font-src 'self'; img-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
   <link rel="canonical" href="https://osmrukou.cz/ochrana-udaju.html">
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="Osm rukou">
@@ -50,7 +50,8 @@
   <p>Správcem je Roman Žydyk, IČO 09680357, místo podnikání č. p. 380, 257 24 Chocerady. Kontakt: <button type="button" class="js-mail linkish" data-subject="Osobní údaje – Osm rukou">napište mi e-mail</button>.</p>
 
   <h2>Návštěva webu</h2>
-  <p>Web nepoužívá cookies, neměří návštěvnost a nenačítá nic od cizích služeb. Písmo je uložené přímo na webu.</p>
+  <p>Web nepoužívá cookies a nesleduje vás napříč weby. Písmo je uložené přímo na webu.</p>
+  <p>Návštěvnost měřím službou Cloudflare Web Analytics (Cloudflare, Inc., USA). Při načtení stránky se z Cloudflare stáhne malý skript a ten pošle anonymní údaje o návštěvě: adresu stránky, odkud jste přišli, typ prohlížeče a zařízení, zemi a rychlost načtení. Služba nepoužívá cookies ani otisk prohlížeče, neukládá nic do vašeho zařízení a nevytváří profil návštěvníka. Základem je oprávněný zájem zjistit, kolik lidí web čte a jestli funguje rychle (čl. 6 odst. 1 písm. f GDPR). Proti měření můžete vznést námitku, nebo ho vypnout blokátorem skriptů.</p>
   <p>Web hostuje GitHub (GitHub, Inc., USA). Při načtení stránky GitHub technicky vidí vaši IP adresu a údaje o prohlížeči. Základem je oprávněný zájem na fungování webu (čl. 6 odst. 1 písm. f GDPR).</p>
 
   <h2>Když mi napíšete</h2>
@@ -69,5 +70,6 @@
   <p><a href="./">← Zpět na úvod</a></p>
   </main>
   <script type="module" src="mail.js"></script>
+  <script type="module" src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "474c8d73935e44f69ce0ac6251cd7081"}'></script>
 </body>
 </html>
