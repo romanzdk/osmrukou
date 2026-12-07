@@ -14,5 +14,6 @@ python3 -m http.server 8000
 
 - Žádné cizí fonty ani cookies. Jediný cizí skript je měření Cloudflare Web Analytics (bez cookies) a je povolený v CSP každé stránky. Písmo Plus Jakarta Sans je v `fonts/` (OFL).
 - E-mail je v `mail.js` rozdělený, aby ho nesbíraly roboty. Tlačítka mají třídu `js-mail` a `data-subject`.
+- Zdroj návštěvy: odkaz s `?z=<zdroj>` (malá písmena, číslice, pomlčka, max 30 znaků, např. `?z=fb`) přidá do předmětu e-mailu `(z: <zdroj>)`. Nic se neukládá do prohlížeče.
 - Ceny na webu zatím nejsou.
 - Návrh webu a rozhodnutí: [docs/navrh.md](docs/navrh.md).
