@@ -7,7 +7,23 @@
   const isMac = /Mac|iPhone|iPad/.test(navigator.platform);
   if (!isMac) cmd.querySelector('.cmd-k').textContent = 'Ctrl K';
   let shown = rows, active = 0;
-  const mark = () => [...rows, empty].forEach(r => r.classList.toggle('on', r === shown[active]));
+  // ARIA přidává až skript: bez JS musí řádky zůstat obyčejnými odkazy.
+  const list = document.getElementById('cmd-list');
+  list.setAttribute('role', 'listbox');
+  list.setAttribute('aria-label', 'Akce');
+  input.setAttribute('role', 'combobox');
+  input.setAttribute('aria-expanded', 'true');
+  input.setAttribute('aria-autocomplete', 'list');
+  [...rows, empty].forEach((r, i) => { r.id = 'cmd-opt-' + i; r.setAttribute('role', 'option'); r.tabIndex = -1; });
+  list.querySelectorAll('.cmd-ico, kbd').forEach(n => n.setAttribute('aria-hidden', 'true'));
+  const mark = () => {
+    [...rows, empty].forEach(r => {
+      r.classList.toggle('on', r === shown[active]);
+      r.setAttribute('aria-selected', r === shown[active]);
+    });
+    input.setAttribute('aria-activedescendant', shown[active].id);
+  };
+  mark();
   input.addEventListener('input', () => {
     const words = norm(input.value).split(/\s+/).filter(Boolean);
     shown = rows.filter(r => { const t = norm(r.textContent + ' ' + (r.dataset.k || '')); return words.every(w => t.includes(w)); });
@@ -21,9 +37,6 @@
     if (e.key === 'ArrowDown' || e.key === 'ArrowUp') {
       e.preventDefault();
       active = (active + (e.key === 'ArrowDown' ? 1 : -1) + shown.length) % shown.length; mark();
-      const label = shown[active].cloneNode(true);
-      label.querySelectorAll('.cmd-ico, kbd').forEach(n => n.remove());
-      status.textContent = label.textContent.replace(/\s+/g, ' ').trim();
     } else if (e.key === 'Enter') { e.preventDefault(); shown[active].click(); }
     else if (e.key === 'Escape') { input.value = ''; input.dispatchEvent(new Event('input')); }
   });
