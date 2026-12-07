@@ -974,6 +974,7 @@ body.wire { --bg: #08090a; --band: #0b0c0e; --surface: #131417; --surface-2: #17
 .cmd-in input::placeholder { color: #9a9fa8; opacity: 1; }
 .cmd-in input::-webkit-search-cancel-button { filter: invert(.7); }
 .cmd-in:focus-within { box-shadow: inset 0 -1px 0 #5eead4; }
+.cmd:has(input:focus-visible) { border-color: #5eead4; box-shadow: 0 0 0 3px rgba(94,234,212,.35); }
 .cmd-in:focus-within svg { color: #5eead4; }
 .sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0; }
 @media (hover: none), (max-width: 640px) {
