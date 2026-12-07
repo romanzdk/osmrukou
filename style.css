@@ -903,6 +903,7 @@ body.wire { --bg: #08090a; --band: #0b0c0e; --surface: #131417; --surface-2: #17
 .wire .octo-svg .tip { fill: var(--bg); stroke: #e2e4e8; stroke-width: 1; }
 .wire .octo-svg .packet { fill: #5eead4; filter: drop-shadow(0 0 4px #5eead4); offset-rotate: 0deg; animation: pk 3.2s linear infinite; }
 @keyframes pk { from { offset-distance: 100%; } to { offset-distance: 0%; } }
+.wire .octo-svg.paused .packet { animation-play-state: paused; }
 .wire .octo-svg .chip-bg, .wire .octo-svg .chip.out .chip-bg { fill: var(--bg); stroke: var(--line-strong); filter: none; }
 .wire .octo-svg .chip-ico { fill: transparent; stroke: none; }
 .wire .octo-svg .chip-ico-fg { color: #b4b8bf; }

@@ -24,4 +24,6 @@
   const drawVisible=()=>svgs.forEach(svg=>{if(!svg.dataset.drawn&&svg.getClientRects().length)draw(svg)});
   drawVisible();
   if(svgs.some(svg=>!svg.dataset.drawn))addEventListener('resize',drawVisible,{passive:true});
+  // Packets glow via drop-shadow, which keeps the mobile GPU busy even when the hero is scrolled away.
+  if('IntersectionObserver' in window){const io=new IntersectionObserver(es=>es.forEach(e=>e.target.classList.toggle('paused',!e.isIntersecting)));svgs.forEach(svg=>io.observe(svg));}
 })();
