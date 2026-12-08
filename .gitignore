@@ -1,0 +1,18 @@
+# macOS a Windows
+.DS_Store
+Thumbs.db
+
+# Lokální prostředí, logy a dočasné soubory
+.env
+.env.*
+*.log
+*.tmp
+*~
+
+# Editor
+.idea/
+.vscode/
+
+# Lokální build GitHub Pages (Jekyll)
+_site/
+.jekyll-cache/
