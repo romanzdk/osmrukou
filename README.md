@@ -24,8 +24,11 @@ Automatické testy ani CI tu nejsou. Po změně projděte ručně:
 ## Nasazení
 
 GitHub Pages staví přímo z větve `main` (kořen repozitáře) a publikuje na
-<https://osmrukou.cz> podle `CNAME`. Stačí sloučit PR do `main`, build obvykle
-doběhne do minuty; stav je v nastavení Pages.
+<https://osmrukou.cz> podle `CNAME`. Stačí sloučit PR do `main`; samotný build
+typicky trvá zhruba 30–90 sekund (plus případná fronta před startem). Úspěšné
+nasazení konkrétního commitu ověříte v *Settings → Pages* nebo přes
+`gh api 'repos/romanzdk/osmrukou/pages/builds?per_page=1'` (`status: "built"`
+a shoda pole `commit` s `HEAD` na `main`).
 
 ## Licence
 
