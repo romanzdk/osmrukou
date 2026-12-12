@@ -1,5 +1,7 @@
 # Návrh webu Osm rukou
 
+> **Historická poznámka (doplněno 12. 12. 2026):** Toto je původní návrh webu z 5. 12. 2026, včetně tehdejšího srovnání konkurence a prvotní podoby webu. Původní znění je zachováno pro kontext; pro aktuální technický stav a provozní zásady viz [README.md](../README.md) a aktuální `index.html`.
+
 ## Cíl
 
 Získat první klienty pro praktické zaučení, výběr a nastavení AI nástrojů a automatizací. Jedna stránka, jedna výzva: napsat e-mail.
