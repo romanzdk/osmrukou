@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128">
+  <title>Osm rukou</title>
+  <rect width="128" height="128" rx="33" fill="#142a30"/>
+  <g transform="translate(9 9) scale(.86)" fill="none" stroke="#6ce7ef" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M49 50 28 33v-7l14-14h44l14 14v8L28 94v8l14 14h44l14-14v-8l-17-14" stroke-width="9.5"/>
+    <path d="M83 80c-6-5-14-5-19 0s-6 12 0 17c4 3 10 2 12-3" stroke-width="7.5"/>
+  </g>
+  <circle cx="49" cy="50" r="8" transform="translate(9 9) scale(.86)" fill="#6ce7ef"/>
+</svg>

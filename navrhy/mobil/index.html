@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="cs"><head><meta charset="utf-8"><title>Osm rukou na telefonu</title>
+<meta name="claude:search" content="Čtyři klikací mockupy mobilního webu Osm rukou vedle dnešní podoby. Na telefonu se přepínají záložkami a vyplní obrazovku, na počítači stojí vedle sebe v rámečcích telefonů. Návrhy mobilního designu, porovnání variant.">
+<meta name="viewport" content="width=device-width, initial-scale=1"><meta name="robots" content="noindex">
+<style>
+@font-face{font-family:J;font-weight:400 800;src:url(fonts/jakarta-latin-ext.woff2);unicode-range:U+0100-02BA}
+@font-face{font-family:J;font-weight:400 800;src:url(fonts/jakarta-latin.woff2);unicode-range:U+0000-00FF,U+2000-206F}
+:root{color-scheme:light dark;--bg:light-dark(#fff,#1c2322);--ink:light-dark(#06201c,#f2f7f5);--mut:light-dark(#42544f,#b3c4bf);--pl:light-dark(#d5e3df,#3a4745)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}html,body{height:100%}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 J,system-ui,sans-serif}
+h1,h2,p{margin:0}h1{font-size:40px;line-height:1.05;letter-spacing:-.04em}h2{font-size:22px;letter-spacing:-.02em;line-height:1.2}
+iframe{display:block;border:0;width:100%;background:#08090a}
+.t{display:none}article p{color:var(--mut)}.d{display:flex;align-items:center;gap:10px;font-weight:700;font-size:15px;margin:10px 0}.d i{flex:1;height:10px;border-radius:9px;background:var(--pl);overflow:hidden}.d i:before{content:"";display:block;height:100%;width:var(--w);background:#0f8f7e}.d span{white-space:nowrap}
+:focus-visible{outline:3px solid #0f8f7e;outline-offset:2px}
+@media(min-width:800px){header{padding:36px 40px;background:#5eead4;color:#06201c;display:grid;gap:10px}header p{max-width:66ch;font-size:17px}
+main{display:flex;gap:32px;overflow-x:auto;padding:32px 40px 48px}article{flex:0 0 390px;display:flex;flex-direction:column}article .o{min-height:104px;margin-bottom:18px}iframe{height:780px;border-radius:34px;outline:9px solid #06201c;outline-offset:-1px}article{padding:0 9px}}
+@media(max-width:799px){body{display:flex;flex-direction:column;overflow:hidden}header{display:none}.t{display:grid;grid-template-columns:1.5fr repeat(4,1fr);gap:4px;padding:6px 10px;background:#5eead4}.t button{height:44px;border:0;border-radius:99px;background:none;color:#06201c;font:700 16px J,sans-serif}.t [aria-pressed=true]{background:#06201c;color:#fff}
+main{flex:1;display:flex}article{display:none;flex:1;flex-direction:column}article.on{display:flex}article>div{padding:8px 16px 10px}h2{font-size:17px}article p{font-size:14px;line-height:1.35}.o,.d i{display:none}.d{margin:0;float:right;font-size:14px}iframe{flex:1}}
+</style></head><body>
+<header><h1>Čtyři cesty z dlouhého textu</h1><p>Dnešní web má na telefonu 19 obrazovek a asi 1 500 slov. Všechny varianty jsou klikací. Doporučuju B: málo čtení a výsledek je vidět i bez klepnutí. Pruh ukazuje délku stránky.</p></header>
+<nav class="t" id="t" aria-label="Varianty"></nav><main id="m"></main>
+<script>{
+const V=[['dnes','Dnes','Dnešní web','19 obrazovek',100,'Pro srovnání.','Pět ukázek, devět karet a tři bloky pod sebou, všechno rozbalené.'],
+['a','A','A: Zkrácený web','4,5 obrazovky',24,'Stejný vzhled, ukázky do strany.','Nejmenší zásah. Zůstává stavba stránky i chobotnice, delší texty jsou zkrácené nebo sbalené.'],
+['b','B','B: Před a po','5,3 obrazovky',28,'Doporučuju. Klepněte na Před / Po.','Výrazné barvy a obrázek místo vysvětlování. Je to jiný vzhled, takže by se měl upravit i web na počítači.'],
+['c','C','C: Rozcestník','1,5 obrazovky',8,'Klepněte na dlaždici.','Funguje jako aplikace: návštěvník otevře jen to, co ho trápí. Kdo neklepne, ukázky neuvidí.'],
+['d','D','D: Rozhovor','1 obrazovka',5,'Klepněte na odpověď dole.','Nejhravější a k AI sedí. Hůř se v ní rychle hledá jedna konkrétní informace.']];
+const m=document.getElementById('m'),t=document.getElementById('t');
+t.innerHTML=V.map(v=>`<button data-v="${v[0]}">${v[1]}</button>`).join('');
+m.innerHTML=V.map(v=>`<article id="v-${v[0]}"><div><div class="d" style="--w:${v[4]}%"><i></i><span>${v[3]}</span></div><h2>${v[2]}</h2><p>${v[5]}</p><p class="o">${v[6]}</p></div><iframe title="${v[2]}" data-src="${v[0]}.html"></iframe></article>`).join('');
+const load=a=>{const f=a.querySelector('iframe');if(!f.src)f.src=f.dataset.src},wide=matchMedia('(min-width:800px)');
+const show=v=>{document.querySelectorAll('article').forEach(a=>a.classList.toggle('on',a.id==='v-'+v));t.querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.v===v));load(document.getElementById('v-'+v))};
+const all=()=>{if(wide.matches)document.querySelectorAll('article').forEach(load)};
+t.onclick=e=>{const b=e.target.closest('button');if(b)show(b.dataset.v)};wide.onchange=all;show('b');all();
+}</script></body></html>
