@@ -40,7 +40,7 @@ Cloudflare Web Analytics je služba Cloudflare, ne součást repozitáře.
 ## Zásady
 
 - Žádné cizí fonty ani cookies. Jediný cizí skript je měření Cloudflare Web Analytics (bez cookies) a je povolený v CSP každé stránky. Písmo Plus Jakarta Sans je v `fonts/` (OFL).
-- E-mail je v `mail.js` rozdělený, aby ho nesbíraly roboty. Tlačítka mají třídu `js-mail` a `data-subject`.
+- E-mail je v HTML čitelný, aby ho našli i AI agenti a lidé bez JavaScriptu. Poptávková tlačítka mají třídu `js-mail` a `data-subject`.
 - Zdroj návštěvy: `mail.js` převede `?z=<zdroj>` na malá písmena. Pokud má výsledek 1 až 30 znaků tvořených písmeny `a–z`, číslicemi nebo pomlčkami, přidá do předmětu zprávy z tlačítka `(z: <zdroj>)`, například `(z: fb)`. Přímý odkaz na e-mail předmět nemá. Skript zdroj v prohlížeči neukládá.
-- Přesný ceník na webu zatím není; u služeb je uveden typický rozsah a řádová orientace ceny.
+- Na webu je jen počáteční cena (jeden úkol od 2 000 Kč), ne celý ceník. Při změně ceny upravte viditelný text, popis stránky, FAQ i strukturovaná data v `index.html`.
 - Návrh webu a rozhodnutí: [docs/navrh.md](docs/navrh.md).
