@@ -1114,7 +1114,8 @@ body.wire { --bg: #08090a; --band: #0b0c0e; --surface: #131417; --surface-2: #17
 .demo-out .demo-label { color: #5eead4; }
 .demo-step p { margin: 0; font-size: .9rem; color: var(--muted); line-height: 1.5; }
 .demo-step strong { color: var(--text); }
-.demo-step code {
+.demo-step code,
+.card code {
   font-family: ui-monospace, 'SFMono-Regular', Menlo, monospace;
   font-size: .82em;
   padding: 1px 6px;
