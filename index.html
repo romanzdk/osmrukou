@@ -318,92 +318,99 @@
             <button type="button" id="volba-asistent" aria-controls="ukazka-asistent">Asistent, který se ozve sám</button>
             <button type="button" id="volba-fotky" aria-controls="ukazka-fotky">Archiv fotek</button>
           </div>
-          <article class="ukazka" id="ukazka-posta">
-            <div class="ukazka-hlava">
-              <h3>Roztříděná pošta</h3>
-              <span>Zakázka pro Miloslava</span>
-            </div>
-            <p>AI přečte každý nový e-mail a zařadí ho podle obsahu.</p>
-            <div class="posta">
-              <div class="posta-slozky" aria-hidden="true"><span>Doručené</span><span class="poptavky">Poptávky</span><span class="faktury">Faktury</span><span class="reklamace">Reklamace</span></div>
-              <ul>
-                <li><span class="stitek poptavky">Poptávky</span> Prosím o nacenění koupelny</li>
-                <li><span class="stitek faktury">Faktury</span> Faktura č. 2026041</li>
-                <li><span class="stitek reklamace">Reklamace</span> Reklamace dodávky</li>
-              </ul>
-            </div>
-          </article>
-          <article class="ukazka" id="ukazka-prilohy">
-            <div class="ukazka-hlava">
-              <h3>Přílohy na Disku, lhůty v kalendáři</h3>
-              <span>Zakázka pro Miloslava</span>
-            </div>
-            <p>AI přílohy pojmenuje, uloží na Google Disk a termíny zapíše do kalendáře.</p>
-            <div class="okna">
-            <div class="okno">
-              <p class="okno-nazev">Google Disk</p>
-              <ul class="strom">
-                <li><span class="slozka"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M3 7a2 2 0 0 1 2-2h4.5l2 2H19a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V7Z" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg>Faktury</span>
-                  <ul><li><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M6 3h8l5 5v13H6V3Zm8 0v5h5" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg>2026-03 Elektro Dvořák.pdf</li></ul>
-                </li>
-                <li><span class="slozka"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M3 7a2 2 0 0 1 2-2h4.5l2 2H19a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V7Z" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg>Smlouvy</span>
-                  <ul><li><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M6 3h8l5 5v13H6V3Zm8 0v5h5" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg>2026-03 Pronájem dílny.pdf</li></ul>
-                </li>
-              </ul>
-            </div>
-            <div class="okno">
-              <p class="okno-nazev">Google Kalendář</p>
-              <ul class="terminy">
-                <li><span class="datum"><small>břez</small>19</span><span>Splatnost faktury<small>Elektro Dvořák</small></span></li>
-                <li><span class="datum"><small>červ</small>30</span><span>Konec výpovědní lhůty<small>Pronájem dílny</small></span></li>
-              </ul>
-            </div>
-            </div>
-          </article>
-          <article class="ukazka" id="ukazka-nazvy">
-            <div class="ukazka-hlava">
-              <h3>Jasné názvy bez duplicit</h3>
-              <span>Zakázka pro Miloslava</span>
-            </div>
-            <p>AI najde duplicity a zbylé soubory pojmenuje podle obsahu. <strong>U Miloslava šlo asi o 70 tisíc souborů, celkem stovky GB.</strong></p>
-            <div class="okno">
-              <p class="okno-nazev">Uklizená složka</p>
-              <ul class="strom">
-                <li><span class="slozka"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M3 7a2 2 0 0 1 2-2h4.5l2 2H19a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V7Z" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg>Dokumenty</span>
-                  <ul><li><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M6 3h8l5 5v13H6V3Zm8 0v5h5" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg>2026-03 Smlouva o dílo Novák.pdf</li></ul>
-                </li>
-                <li><span class="slozka"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M3 7a2 2 0 0 1 2-2h4.5l2 2H19a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V7Z" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg>Fotky</span>
-                  <ul><li><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M6 3h8l5 5v13H6V3Zm8 0v5h5" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg>Koupelna Říčany – rozvody vody.jpg</li></ul>
-                </li>
-              </ul>
-            </div>
-          </article>
-          <article class="ukazka" id="ukazka-asistent">
-            <div class="ukazka-hlava">
-              <h3>Asistent, který se ozve sám</h3>
-              <span>Zakázka pro Miloslava</span>
-            </div>
-            <p>Sleduje poštu a kalendář a upozorní dřív, než se zeptáte. Předem se nastaví, co smí udělat sám a co musíte schválit.</p>
-            <div class="zprava"><small>Ranní zpráva</small>Dnes máte v 10:00 schůzku s panem Králem. Zítra je splatná faktura od Elektro Dvořák a na poptávku koupelny zatím nikdo neodpověděl.</div>
-          </article>
-          <article class="ukazka" id="ukazka-fotky">
-            <div class="ukazka-hlava">
-              <h3>Setříděný archiv fotek</h3>
-              <span>Zakázka pro Barbaru</span>
-            </div>
-            <p>Fotky a videa z iCloudu a iPhonu bez duplicit, setříděné podle data na externím disku. <strong>U Barbary šlo asi o 17 tisíc fotek a videí, celkem 230 GB.</strong></p>
-            <div class="okno">
-              <p class="okno-nazev">Externí disk</p>
-              <ul class="strom">
-                <li><span class="slozka"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M3 7a2 2 0 0 1 2-2h4.5l2 2H19a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V7Z" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg>2024 / 07</span>
-                  <ul><li><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M6 3h8l5 5v13H6V3Zm8 0v5h5" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg>2024-07-14 18.32.05.heic</li></ul>
-                </li>
-                <li><span class="slozka"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M3 7a2 2 0 0 1 2-2h4.5l2 2H19a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V7Z" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg>2024 / 12</span>
-                  <ul><li><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M6 3h8l5 5v13H6V3Zm8 0v5h5" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg>2024-12-24 17.10.41.mov</li></ul>
-                </li>
-              </ul>
-            </div>
-          </article>
+          <div class="ukazky-karty">
+            <article class="ukazka" id="ukazka-posta">
+              <div class="ukazka-hlava">
+                <h3>Roztříděná pošta</h3>
+                <span>Zakázka pro Miloslava</span>
+              </div>
+              <p>AI přečte každý nový e-mail a zařadí ho podle obsahu.</p>
+              <div class="posta">
+                <div class="posta-slozky" aria-hidden="true"><span>Doručené</span><span class="poptavky">Poptávky</span><span class="faktury">Faktury</span><span class="reklamace">Reklamace</span></div>
+                <ul>
+                  <li><span class="stitek poptavky">Poptávky</span> Prosím o nacenění koupelny</li>
+                  <li><span class="stitek faktury">Faktury</span> Faktura č. 2026041</li>
+                  <li><span class="stitek reklamace">Reklamace</span> Reklamace dodávky</li>
+                </ul>
+              </div>
+            </article>
+            <article class="ukazka" id="ukazka-prilohy">
+              <div class="ukazka-hlava">
+                <h3>Přílohy na Disku, lhůty v kalendáři</h3>
+                <span>Zakázka pro Miloslava</span>
+              </div>
+              <p>AI přílohy pojmenuje, uloží na Google Disk a termíny zapíše do kalendáře.</p>
+              <div class="okna">
+              <div class="okno">
+                <p class="okno-nazev">Google Disk</p>
+                <ul class="strom">
+                  <li><span class="slozka"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M3 7a2 2 0 0 1 2-2h4.5l2 2H19a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V7Z" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg>Faktury</span>
+                    <ul><li><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M6 3h8l5 5v13H6V3Zm8 0v5h5" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg>2026-03 Elektro Dvořák.pdf</li></ul>
+                  </li>
+                  <li><span class="slozka"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M3 7a2 2 0 0 1 2-2h4.5l2 2H19a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V7Z" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg>Smlouvy</span>
+                    <ul><li><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M6 3h8l5 5v13H6V3Zm8 0v5h5" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg>2026-03 Pronájem dílny.pdf</li></ul>
+                  </li>
+                </ul>
+              </div>
+              <div class="okno">
+                <p class="okno-nazev">Google Kalendář</p>
+                <ul class="terminy">
+                  <li><span class="datum"><small>břez</small>19</span><span>Splatnost faktury<small>Elektro Dvořák</small></span></li>
+                  <li><span class="datum"><small>červ</small>30</span><span>Konec výpovědní lhůty<small>Pronájem dílny</small></span></li>
+                </ul>
+              </div>
+              </div>
+            </article>
+            <article class="ukazka" id="ukazka-nazvy">
+              <div class="ukazka-hlava">
+                <h3>Jasné názvy bez duplicit</h3>
+                <span>Zakázka pro Miloslava</span>
+              </div>
+              <p>AI najde duplicity a zbylé soubory pojmenuje podle obsahu. <strong>U Miloslava šlo asi o 70 tisíc souborů, celkem stovky GB.</strong></p>
+              <div class="okno">
+                <p class="okno-nazev">Uklizená složka</p>
+                <ul class="strom">
+                  <li><span class="slozka"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M3 7a2 2 0 0 1 2-2h4.5l2 2H19a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V7Z" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg>Dokumenty</span>
+                    <ul><li><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M6 3h8l5 5v13H6V3Zm8 0v5h5" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg>2026-03 Smlouva o dílo Novák.pdf</li></ul>
+                  </li>
+                  <li><span class="slozka"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M3 7a2 2 0 0 1 2-2h4.5l2 2H19a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V7Z" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg>Fotky</span>
+                    <ul><li><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M6 3h8l5 5v13H6V3Zm8 0v5h5" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg>Koupelna Říčany – rozvody vody.jpg</li></ul>
+                  </li>
+                </ul>
+              </div>
+            </article>
+            <article class="ukazka" id="ukazka-asistent">
+              <div class="ukazka-hlava">
+                <h3>Asistent, který se ozve sám</h3>
+                <span>Zakázka pro Miloslava</span>
+              </div>
+              <p>Sleduje poštu a kalendář a upozorní dřív, než se zeptáte. Předem se nastaví, co smí udělat sám a co musíte schválit.</p>
+              <div class="zprava"><small>Ranní zpráva</small>Dnes máte v 10:00 schůzku s panem Králem. Zítra je splatná faktura od Elektro Dvořák a na poptávku koupelny zatím nikdo neodpověděl.</div>
+            </article>
+            <article class="ukazka" id="ukazka-fotky">
+              <div class="ukazka-hlava">
+                <h3>Setříděný archiv fotek</h3>
+                <span>Zakázka pro Barbaru</span>
+              </div>
+              <p>Fotky a videa z iCloudu a iPhonu bez duplicit, setříděné podle data na externím disku. <strong>U Barbary šlo asi o 17 tisíc fotek a videí, celkem 230 GB.</strong></p>
+              <div class="okno">
+                <p class="okno-nazev">Externí disk</p>
+                <ul class="strom">
+                  <li><span class="slozka"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M3 7a2 2 0 0 1 2-2h4.5l2 2H19a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V7Z" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg>2024 / 07</span>
+                    <ul><li><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M6 3h8l5 5v13H6V3Zm8 0v5h5" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg>2024-07-14 18.32.05.heic</li></ul>
+                  </li>
+                  <li><span class="slozka"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M3 7a2 2 0 0 1 2-2h4.5l2 2H19a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V7Z" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg>2024 / 12</span>
+                    <ul><li><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M6 3h8l5 5v13H6V3Zm8 0v5h5" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg>2024-12-24 17.10.41.mov</li></ul>
+                  </li>
+                </ul>
+              </div>
+            </article>
+          </div>
+          <div class="ukazky-posun mobil" hidden>
+            <span class="ukazky-pozice" aria-live="polite"></span>
+            <button type="button" data-krok="-1" aria-label="Předchozí ukázka"><svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M15.5 10h-11m4.5-4.5L4.5 10 9 14.5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+            <button type="button" data-krok="1" aria-label="Další ukázka"><svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M4.5 10h11m-4.5-4.5L15.5 10 11 14.5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+          </div>
         </div>
 
         <h3 class="sub-block-title" data-sbalit="dalsi"><span class="velky">Další možnosti využití</span><span class="mobil">Dalších 9 věcí, se kterými AI pomůže</span></h3>
