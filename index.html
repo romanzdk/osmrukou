@@ -179,7 +179,7 @@
           <summary aria-label="Menu"><svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M3.5 6h13M3.5 10h13M3.5 14h13" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></summary>
           <div class="nav-menu-list">
             <a href="#co-zvladne">Příklady</a>
-            <a class="velky" href="#soukromi">Soukromí</a>
+            <a href="#soukromi">Soukromí</a>
             <a href="#sluzby">Služby</a>
             <a href="#proc-ja">Proč já</a>
             <a href="#otazky">Otázky</a>
@@ -205,8 +205,8 @@
 <a class="cmd-row" data-k="cena cenik kolik stoji sluzby nabidka balicky rozsah" href="#sluzby"><span class="cmd-ico">≡</span>Služby a ceny<span class="cmd-tag">od 2 000 Kč</span><kbd>↓</kbd></a>
 <a class="cmd-row cmd-empty js-mail" data-subject="Osm rukou – dotaz" href="#kontakt" hidden><span class="cmd-ico">?</span><span>Nenašli jste to? Napište mi</span><kbd>↵</kbd></a>
 </div><p class="sr-only" aria-live="polite" id="cmd-status"></p></div><p class="cmd-hint" aria-hidden="true"><span class="cmd-hint-key">Pište, nebo klikněte na řádek · <kbd>↑</kbd> <kbd>↓</kbd> vybrat · <kbd>↵</kbd> otevřít</span><span class="cmd-hint-touch">Klepněte na řádek, nebo napište, co hledáte</span></p></div>
-          <ul class="hero-meta velky">
-            <li>
+          <ul class="hero-meta">
+            <li class="velky">
               <svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><circle cx="10" cy="10" r="7.5" stroke="currentColor" stroke-width="1.6"/><path d="M10 6v4l2.5 1.5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
               Úvodní hovor 20–30 min zdarma
             </li>
@@ -548,48 +548,50 @@
       </div>
     </section>
 
-    <section id="soukromi" class="band velky">
+    <section id="soukromi" class="band">
       <div class="wrap">
         <div class="sec-head">
           <p class="eyebrow">Přístup a ochrana dat</p>
-          <h2>Nástroje podle vaší práce a dat</h2>
+          <h2 data-sbalit="soukromi-obsah">Nástroje podle vaší práce a dat</h2>
           <p class="sub">Většinou začneme u osvědčených služeb a nástrojů, které už používáte. Kde hotové řešení nestačí, doplním vlastní propojení nebo nasadím open source.</p>
         </div>
-        <div class="grid two">
-          <article class="card card-split">
-            <div class="card-top">
-              <div class="icon-box" aria-hidden="true">
-                <svg viewBox="0 0 24 24" fill="none"><path d="M6.5 19h11a4.5 4.5 0 0 0 .9-8.9A6 6 0 0 0 6.8 8.3 4 4 0 0 0 6.5 19Z" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg>
+        <div id="soukromi-obsah">
+          <div class="grid two">
+            <article class="card card-split">
+              <div class="card-top">
+                <div class="icon-box" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" fill="none"><path d="M6.5 19h11a4.5 4.5 0 0 0 .9-8.9A6 6 0 0 0 6.8 8.3 4 4 0 0 0 6.5 19Z" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg>
+                </div>
+                <span class="tag">Rychlý start</span>
               </div>
-              <span class="tag">Rychlý start</span>
-            </div>
-            <h3>Hotové služby a propojení</h3>
-            <p>Podle úkolu vybereme službu jako ChatGPT, Claude nebo Gemini a podle potřeby ji propojíme s nástroji jako Google Workspace nebo Microsoft 365.</p>
-            <ul class="ticks">
-              <li>Rychlý start bez vlastního serveru</li>
-              <li>Nastavení soukromí podle možností služby</li>
-              <li>Přístupy jen k datům potřebným pro daný úkol</li>
-            </ul>
-          </article>
-          <article class="card card-split card-accent">
-            <div class="card-top">
-              <div class="icon-box icon-box-strong" aria-hidden="true">
-                <svg viewBox="0 0 24 24" fill="none"><rect x="3" y="4" width="18" height="6.5" rx="2" stroke="currentColor" stroke-width="1.8"/><rect x="3" y="13.5" width="18" height="6.5" rx="2" stroke="currentColor" stroke-width="1.8"/><circle cx="7" cy="7.25" r="1" fill="currentColor"/><circle cx="7" cy="16.75" r="1" fill="currentColor"/><path d="M11 7.25h6M11 16.75h6" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+              <h3>Hotové služby a propojení</h3>
+              <p>Podle úkolu vybereme službu jako ChatGPT, Claude nebo Gemini a podle potřeby ji propojíme s nástroji jako Google Workspace nebo Microsoft 365.</p>
+              <ul class="ticks">
+                <li>Rychlý start bez vlastního serveru</li>
+                <li>Nastavení soukromí podle možností služby</li>
+                <li>Přístupy jen k datům potřebným pro daný úkol</li>
+              </ul>
+            </article>
+            <article class="card card-split card-accent">
+              <div class="card-top">
+                <div class="icon-box icon-box-strong" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" fill="none"><rect x="3" y="4" width="18" height="6.5" rx="2" stroke="currentColor" stroke-width="1.8"/><rect x="3" y="13.5" width="18" height="6.5" rx="2" stroke="currentColor" stroke-width="1.8"/><circle cx="7" cy="7.25" r="1" fill="currentColor"/><circle cx="7" cy="16.75" r="1" fill="currentColor"/><path d="M11 7.25h6M11 16.75h6" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+                </div>
+                <span class="tag tag-accent">Plná kontrola</span>
               </div>
-              <span class="tag tag-accent">Plná kontrola</span>
-            </div>
-            <h3>Open source a vlastní řešení</h3>
-            <p>Když potřebujete vlastní integraci nebo chcete vybraná data zpracovávat interně, můžu nasadit otevřené nástroje u vás nebo potřebnou část naprogramovat.</p>
-            <ul class="ticks">
-              <li>Provoz i na vašem počítači nebo serveru</li>
-              <li>Výběr modelu a nástrojů podle vašich potřeb</li>
-              <li>Domluvená správa, aktualizace a zálohování</li>
-            </ul>
-          </article>
-        </div>
-        <div class="rule-banner">
-          <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 3 4 6.5v5c0 5 3.4 8.7 8 10 4.6-1.3 8-5 8-10v-5L12 3Z" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><path d="m9 12 2 2 4-4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
-          <p>Společně nastavíme, co může běžet samo a kdy má přijít žádost o schválení. Potvrzení přijetí poptávky může odcházet automaticky, cenová nabídka může čekat na kontrolu.</p>
+              <h3>Open source a vlastní řešení</h3>
+              <p>Když potřebujete vlastní integraci nebo chcete vybraná data zpracovávat interně, můžu nasadit otevřené nástroje u vás nebo potřebnou část naprogramovat.</p>
+              <ul class="ticks">
+                <li>Provoz i na vašem počítači nebo serveru</li>
+                <li>Výběr modelu a nástrojů podle vašich potřeb</li>
+                <li>Domluvená správa, aktualizace a zálohování</li>
+              </ul>
+            </article>
+          </div>
+          <div class="rule-banner">
+            <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 3 4 6.5v5c0 5 3.4 8.7 8 10 4.6-1.3 8-5 8-10v-5L12 3Z" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><path d="m9 12 2 2 4-4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            <p>Společně nastavíme, co může běžet samo a kdy má přijít žádost o schválení. Potvrzení přijetí poptávky může odcházet automaticky, cenová nabídka může čekat na kontrolu.</p>
+          </div>
         </div>
       </div>
     </section>
