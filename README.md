@@ -19,7 +19,8 @@ Automatické testy ani CI tu nejsou. Po změně projděte ručně:
 - `/` a `/ochrana-udaju.html` se načtou bez chyby v konzoli prohlížeče,
 - po nasazení vrátí neexistující adresa stav 404, načte styl a nabídne funkční odkaz na úvod,
 - menu, paleta, tlačítka s e-mailem a odkazy fungují,
-- na telefonu jdou posouvat ukázky a rozbalit služby i další možnosti,
+- ukázky ze zakázek jdou přepínat myší i šipkami,
+- na telefonu jdou rozbalit služby i další možnosti,
 - v hlavičce každé stránky zůstává CSP a měřicí skript Cloudflare.
 
 ## Nasazení
@@ -44,5 +45,5 @@ Cloudflare Web Analytics je služba Cloudflare, ne součást repozitáře.
 - E-mail je v HTML čitelný, aby ho našli i AI agenti a lidé bez JavaScriptu. Poptávková tlačítka mají třídu `js-mail` a `data-subject`.
 - Zdroj návštěvy: `mail.js` převede `?z=<zdroj>` na malá písmena. Pokud má výsledek 1 až 30 znaků tvořených písmeny `a–z`, číslicemi nebo pomlčkami, přidá do předmětu zprávy z tlačítka `(z: <zdroj>)`, například `(z: fb)`. Přímý odkaz na e-mail předmět nemá. Skript zdroj v prohlížeči neukládá.
 - Na webu je jen počáteční cena (jeden úkol od 2 000 Kč), ne celý ceník. Při změně ceny upravte viditelný text, popis stránky, FAQ i strukturovaná data v `index.html`.
-- Telefon (do 640 px) má zkrácenou verzi ze stejného HTML: `.velky` se na něm skryje, `.mobil` se ukáže jen na něm. `telefon.js` tam sbaluje části s `data-sbalit` a posouvá ukázky. Při změně textu zkontrolujte obě znění.
+- Telefon (do 640 px) má zkrácenou verzi ze stejného HTML: `.velky` se na něm skryje, `.mobil` se ukáže jen na něm. `telefon.js` tam sbaluje části s `data-sbalit` a rozbalí v nich další možnosti. Při změně textu zkontrolujte obě znění.
 - Návrh webu a rozhodnutí: [docs/navrh.md](docs/navrh.md).

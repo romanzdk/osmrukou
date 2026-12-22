@@ -1,4 +1,4 @@
-// Bez skriptu zůstane všechno rozbalené a ukázky jdou posouvat prstem.
+// Bez skriptu zůstanou části stránky rozbalené.
 (() => {
   const mq = matchMedia('(max-width: 640px)');
 
@@ -13,27 +13,7 @@
     return { h, body, btn, set };
   });
 
-  const demos = document.querySelector('.demos');
-  const nav = document.querySelector('.demo-nav');
-  const cards = [...demos.children];
-  const pos = nav.querySelector('.demo-pozice');
-  const buttons = [...nav.querySelectorAll('button')];
-  const step = () => cards[1].offsetLeft - cards[0].offsetLeft;
-  // Poslední karta se nedá dorazit k levému okraji, proto rozhoduje i konec posunu.
-  const current = () => demos.scrollLeft + demos.clientWidth >= demos.scrollWidth - 4
-    ? cards.length - 1 : Math.round(demos.scrollLeft / step());
-  const update = () => {
-    const i = current(), text = `${i + 1} z ${cards.length}`;
-    if (pos.textContent !== text) pos.textContent = text;
-    buttons[0].disabled = i === 0;
-    buttons[1].disabled = i === cards.length - 1;
-  };
-  buttons.forEach(b => b.addEventListener('click', () => {
-    const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
-    demos.scrollTo({ left: (current() + Number(b.dataset.krok)) * step(), behavior: calm ? 'auto' : 'smooth' });
-  }));
-  demos.addEventListener('scroll', () => { if (mq.matches) update(); }, { passive: true });
-
+  const dalsi = document.querySelectorAll('#dalsi details');
   const privacy = document.getElementById('soukromi-obsah');
   const intro = document.querySelector('#soukromi .sub');
   const apply = () => {
@@ -53,8 +33,11 @@
         body.hidden = false;
       }
     });
-    nav.hidden = !mq.matches;
-    if (mq.matches) { demos.tabIndex = 0; update(); } else demos.removeAttribute('tabindex');
+    // Na telefonu se rozbaluje celý seznam najednou, ne každá položka zvlášť.
+    dalsi.forEach(d => {
+      d.open = mq.matches;
+      d.firstElementChild.tabIndex = mq.matches ? -1 : 0;
+    });
   };
   mq.addEventListener('change', apply);
   apply();
