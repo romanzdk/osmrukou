@@ -19,7 +19,7 @@ Automatické testy ani CI tu nejsou. Po změně projděte ručně:
 - `/` a `/ochrana-udaju.html` se načtou bez chyby v konzoli prohlížeče,
 - po nasazení vrátí neexistující adresa stav 404, načte styl a nabídne funkční odkaz na úvod,
 - menu, paleta, tlačítka s e-mailem a odkazy fungují,
-- ukázky ze zakázek jdou přepínat myší i šipkami,
+- ukázky ze zakázek jdou na počítači přepínat myší i šipkami a na telefonu posouvat prstem,
 - na telefonu jdou rozbalit služby i další možnosti,
 - v hlavičce každé stránky zůstává CSP a měřicí skript Cloudflare.
 
