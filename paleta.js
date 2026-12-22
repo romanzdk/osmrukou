@@ -43,18 +43,34 @@
   const examples = ['faktury', 'kolik to stojí', 'e-maily', 'úvodní hovor'];
   if (!matchMedia('(prefers-reduced-motion: reduce)').matches) {
     const base = input.placeholder;
-    let ex = 0, ch = 0, timer;
-    const stop = () => { clearTimeout(timer); input.placeholder = base; };
+    let ex = 0, ch = 0, timer = 0, stopped = false, visible = false;
+    const clear = () => { clearTimeout(timer); timer = 0; };
+    const stop = () => { stopped = true; clear(); input.placeholder = base; };
     const tick = () => {
+      if (stopped || !visible || document.hidden) { timer = 0; return; }
       const word = examples[ex];
       if (ch <= word.length) { input.placeholder = 'Zkuste: ' + word.slice(0, ch++) + '▏'; timer = setTimeout(tick, 90); }
       else { ex = (ex + 1) % examples.length; ch = 0; timer = setTimeout(tick, 1800); }
     };
-    timer = setTimeout(tick, 2500);
+    const sync = () => {
+      if (stopped) return;
+      if (visible && !document.hidden) { if (!timer) timer = setTimeout(tick, ch ? 90 : 2500); }
+      else clear();
+    };
+    if ('IntersectionObserver' in window) {
+      new IntersectionObserver(es => { visible = es.some(e => e.isIntersecting); sync(); }).observe(cmd);
+    } else {
+      visible = cmd.offsetParent !== null;
+      sync();
+    }
+    document.addEventListener('visibilitychange', sync);
     input.addEventListener('focus', stop, { once: true });
     input.addEventListener('input', stop, { once: true });
   }
   document.addEventListener('keydown', e => {
-    if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === 'k') { e.preventDefault(); input.focus(); }
+    if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === 'k' && input.offsetParent !== null) {
+      e.preventDefault();
+      input.focus();
+    }
   });
 })();

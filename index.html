@@ -24,8 +24,9 @@
   <meta name="theme-color" content="#090e1a" media="(prefers-color-scheme: dark)">
   <link rel="icon" href="favicon.svg" type="image/svg+xml">
   <link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png">
-  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://static.cloudflareinsights.com; connect-src https://cloudflareinsights.com; font-src 'self'; img-src 'self' data:; object-src 'none'; base-uri 'none'; form-action 'none'">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://static.cloudflareinsights.com; connect-src 'self' https://cloudflareinsights.com; font-src 'self'; img-src 'self' data:; object-src 'none'; base-uri 'none'; form-action 'none'">
   <link rel="preload" href="fonts/jakarta-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="fonts/jakarta-latin-ext.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="style.css">
   <script type="application/ld+json">
   {
@@ -696,7 +697,7 @@
         <div class="about-copy">
           <div class="about-head">
             <picture class="about-photo">
-              <source srcset="roman.webp" type="image/webp">
+              <source srcset="roman-152.webp 152w, roman-228.webp 228w, roman.webp 480w" sizes="(max-width: 640px) 76px, 104px" type="image/webp">
               <img src="roman.jpg" alt="Roman Žydyk" width="104" height="104" loading="lazy" decoding="async">
             </picture>
             <div>
@@ -820,5 +821,5 @@
   </footer>
   <script type="module" src="mail.js"></script>
   <script type="module" src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "474c8d73935e44f69ce0ac6251cd7081"}'></script>
-<script src="chobotnice.js"></script><script src="paleta.js"></script><script src="menu.js"></script><script src="telefon.js"></script></body>
+<script defer src="chobotnice.js"></script><script defer src="paleta.js"></script><script defer src="menu.js"></script><script defer src="telefon.js"></script></body>
 </html>
