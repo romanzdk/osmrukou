@@ -1188,6 +1188,8 @@ body.wire { --bg: #08090a; --band: #0b0c0e; --surface: #131417; --surface-2: #17
   .wire .sec-head { margin-bottom: 24px; }
   .wire h2 { font-size: 2rem; line-height: 1.1; margin-bottom: 0; text-wrap: balance; }
   .wire .hero h1 { font-size: 2.6rem; line-height: 1.06; margin-bottom: 16px; }
+  .nav-pill .hero-meta { gap: 8px 16px; margin-top: 16px; font: inherit; font-size: .88rem; letter-spacing: normal; text-transform: none; }
+  .nav-pill .hero-meta li + li::before { content: none; }
   .hero-in { gap: 20px; }
   .hero-cta { width: 100%; min-height: 56px; margin-top: 24px; border-radius: 999px; background: #5eead4; color: #06201c; font-size: 1.05rem; }
   .wire .workflow { border: 0; background: none; }
@@ -1232,6 +1234,12 @@ body.wire { --bg: #08090a; --band: #0b0c0e; --surface: #131417; --surface-2: #17
   #dalsi .card { padding: 0 0 18px; border: 0; }
   #dalsi .icon-box { display: none; }
   #dalsi h4 { margin-bottom: 4px; font-size: 1rem; }
+
+  #soukromi .sec-head { margin-bottom: 0; }
+  #soukromi h2 { font-size: 1.4rem; line-height: 1.2; }
+  #soukromi .sub { margin: 8px 0 20px; }
+  #soukromi .card, #soukromi .rule-banner { padding: 18px; }
+  #soukromi .rule-banner { margin-top: 20px; }
 
   #sluzby .card { padding: 0; border: 0; border-top: 1px solid var(--line); }
   #sluzby .card-top { display: none; }

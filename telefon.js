@@ -34,7 +34,14 @@
   }));
   demos.addEventListener('scroll', () => { if (mq.matches) update(); }, { passive: true });
 
+  const privacy = document.getElementById('soukromi-obsah');
+  const intro = document.querySelector('#soukromi .sub');
   const apply = () => {
+    // Na široké obrazovce patří úvod do levého sloupce s nadpisem.
+    if (privacy && intro) {
+      if (mq.matches) privacy.prepend(intro);
+      else privacy.previousElementSibling.append(intro);
+    }
     heads.forEach(({ h, body, btn, set }) => {
       if (mq.matches) {
         btn.append(...h.childNodes);
