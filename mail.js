@@ -14,11 +14,17 @@ document.addEventListener('click', (e) => {
 
 document.querySelectorAll('.js-copy').forEach((b) => {
   if (!navigator.clipboard) return;
+  const label = b.textContent;
+  let resetTimer = 0;
   b.hidden = false;
   b.addEventListener('click', async () => {
     let message = 'Zkopírováno';
     try { await navigator.clipboard.writeText(b.dataset.copy); } catch { message = 'Nešlo zkopírovat'; }
+    clearTimeout(resetTimer);
     b.textContent = message;
-    document.getElementById('copy-status').textContent = message;
+    const status = document.getElementById('copy-status');
+    status.textContent = '';
+    requestAnimationFrame(() => { status.textContent = message; });
+    resetTimer = setTimeout(() => { b.textContent = label; }, 2500);
   });
 });

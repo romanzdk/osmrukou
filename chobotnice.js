@@ -3,7 +3,7 @@
   const NS='http://www.w3.org/2000/svg';
   const mk=(n,a)=>{const e=document.createElementNS(NS,n);for(const k in a)e.setAttribute(k,a[k]);return e};
   const W=t=>7*Math.pow(1-t,1.25)+0.6;
-  const draw=svg=>{const out=svg.querySelector('.tents');out.innerHTML='';svg.dataset.drawn='1';
+  const draw=svg=>{const out=svg.querySelector('.tents'),frag=document.createDocumentFragment();svg.dataset.drawn='1';
   svg.querySelectorAll('.tent').forEach((p,k)=>{
     const len=p.getTotalLength(), L=[], R=[], g=mk('g',{class:'wt'}), P=[];
     for(let s=0;s<=len;s+=2)P.push([s,p.getPointAtLength(s)]);
@@ -17,13 +17,15 @@
     g.insertBefore(mk('path',{d,class:'ribbon'}),g.firstChild);
     g.appendChild(mk('circle',{cx:end.x,cy:end.y,r:2.6,class:'tip'}));
     const pk=mk('circle',{r:2.4,class:'packet'});pk.style.offsetPath=`path('${p.getAttribute('d')}')`;pk.style.animationDelay=(-k*0.37)+'s';if(k>=4)pk.style.animationDirection='reverse';g.appendChild(pk);
-    out.appendChild(g);
-  });};
-  // Only one of the two layouts is visible; the hidden one is drawn when a resize reveals it.
+    frag.appendChild(g);
+  });
+  out.replaceChildren(frag);};
+  // Only one of the two layouts is visible; match CSS breakpoint to avoid a synchronous layout read.
+  const mq=matchMedia('(max-width: 640px)');
   const svgs=[...document.querySelectorAll('.octo-svg')];
-  const drawVisible=()=>svgs.forEach(svg=>{if(!svg.dataset.drawn&&svg.getClientRects().length)draw(svg)});
+  const drawVisible=()=>{const svg=document.querySelector(mq.matches?'.octo-v':'.octo-h');if(svg&&!svg.dataset.drawn)draw(svg);};
   drawVisible();
-  if(svgs.some(svg=>!svg.dataset.drawn))addEventListener('resize',drawVisible,{passive:true});
+  if(svgs.some(svg=>!svg.dataset.drawn))mq.addEventListener('change',drawVisible);
   // Packets glow via drop-shadow, which keeps the mobile GPU busy even when the hero is scrolled away.
   if('IntersectionObserver' in window){const io=new IntersectionObserver(es=>es.forEach(e=>e.target.classList.toggle('paused',!e.isIntersecting)));svgs.forEach(svg=>io.observe(svg));}
 })();
