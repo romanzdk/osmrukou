@@ -89,10 +89,10 @@ body {
   -webkit-font-smoothing: antialiased;
   text-rendering: optimizeLegibility;
 }
-h1, h2, h3 { line-height: 1.18; margin: 0 0 .55em; color: var(--text); }
+h1, h2, h3, h4 { line-height: 1.18; margin: 0 0 .55em; color: var(--text); }
 h1 { font-size: clamp(2.35rem, 4.8vw, 3.65rem); font-weight: 800; letter-spacing: -.038em; }
 h2 { font-size: clamp(1.65rem, 3.2vw, 2.25rem); font-weight: 800; letter-spacing: -.028em; }
-h3 { font-size: 1.12rem; font-weight: 700; letter-spacing: -.015em; }
+h3, h4 { font-size: 1.12rem; font-weight: 700; letter-spacing: -.015em; }
 p { margin: 0 0 1em; }
 a { color: var(--accent-text); text-underline-offset: 3px; }
 img { max-width: 100%; display: block; }
@@ -967,7 +967,7 @@ body.wire { --bg: #08090a; --band: #0b0c0e; --surface: #131417; --surface-2: #17
 .cmd-row.on kbd { color: #fafafa; border-color: #4b4e56; }
 .wire .eyebrow, .wire .sec-head .eyebrow::before { color: #5eead4; }
 .wire .icon-box { color: #5eead4; border-color: rgba(94,234,212,.35); background: rgba(94,234,212,.07); }
-.wire .card h3 { color: #fafafa; }
+.wire .card h3, .wire .card h4 { color: #fafafa; }
 .wire .card:hover { border-left-color: #5eead4; }
 .wire .hero h1 span { color: #a9aeb6; }
 .wire .kicker { color: #e2e4e8; border-color: rgba(94,234,212,.35); }
@@ -1231,7 +1231,7 @@ body.wire { --bg: #08090a; --band: #0b0c0e; --surface: #131417; --surface-2: #17
   #dalsi { padding-top: 20px; }
   #dalsi .card { padding: 0 0 18px; border: 0; }
   #dalsi .icon-box { display: none; }
-  #dalsi h3 { margin-bottom: 4px; font-size: 1rem; }
+  #dalsi h4 { margin-bottom: 4px; font-size: 1rem; }
 
   #sluzby .card { padding: 0; border: 0; border-top: 1px solid var(--line); }
   #sluzby .card-top { display: none; }
