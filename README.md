@@ -2,7 +2,7 @@
 
 Web [osmrukou.cz](https://osmrukou.cz): praktické zaučení, výběr a nastavení AI nástrojů a automatizací pro OSVČ a malé firmy.
 
-Statický web v HTML, CSS a JavaScriptu, hostovaný na GitHub Pages s vlastní doménou (`CNAME`). GitHub Pages při nasazení zpracuje šablonu `404.html` přes Jekyll.
+Statický web s kontaktním formulářem přes Cloudflare Worker. HTML, CSS a JavaScript jsou hostované na GitHub Pages s vlastní doménou (`CNAME`). GitHub Pages při nasazení zpracuje šablonu `404.html` přes Jekyll.
 
 ## Lokálně
 
@@ -14,13 +14,14 @@ Na <http://localhost:8000> funguje úvodní stránka a `/ochrana-udaju.html`. St
 
 ## Kontrola
 
-Automatické testy ani CI tu nejsou. Po změně projděte ručně:
+Z kořene spusťte `node --test _worker/form.test.mjs` (Node 22+). Test používá náhradní poštovní službu. Po změně projděte ručně:
 
 - `/` a `/ochrana-udaju.html` se načtou bez chyby v konzoli prohlížeče,
 - po nasazení vrátí neexistující adresa stav 404, načte styl a nabídne funkční odkaz na úvod,
 - menu, paleta, tlačítka s e-mailem a odkazy fungují,
 - ukázky ze zakázek jdou na počítači přepínat myší i šipkami a na telefonu posouvat prstem,
 - na telefonu jdou rozbalit služby i další možnosti,
+- na `/poptavky.html` lze přehrát video a rozepsat dotaz. S náhradním serverem ověřte, že při chybě text zůstane a až po HTTP 204 se zobrazí potvrzení,
 - v hlavičce každé stránky zůstává CSP a měřicí skript Cloudflare.
 
 ## Nasazení
@@ -31,6 +32,20 @@ typicky trvá zhruba 30–90 sekund (plus případná fronta před startem). Ús
 nasazení konkrétního commitu ověříte v *Settings → Pages* nebo přes
 `gh api 'repos/romanzdk/osmrukou/pages/builds?per_page=1'` (`status: "built"`
 a shoda pole `commit` s `HEAD` na `main`).
+
+## Kontaktní formulář
+
+`poptavky.js` předává e-mail, zprávu a volitelný zdroj `?z=` přímo Workeru na `osmrukou-kontakt.romanzdk.workers.dev/poptavka`. Příjemce určuje nasazení, nikdy požadavek návštěvníka. Jde o stejný ověřený cíl jako u přeposílání pro chci@osmrukou.cz. Poptávky v Gmailu hledejte také podle předmětu „Osm rukou – formulář“. Není-li dostupný JavaScript, zůstává přímý e-mail.
+
+GitHub Pages složku `_worker` nepublikuje. Po změně serveru nejprve spusťte testy a nasaďte Worker přes přihlášený Wrangler 4.171.1 nebo novější. Ověřenou adresu poskytněte na standardním vstupu generátoru, například z lokální proměnné prostředí. Výstup Wrangleru obsahuje cíl, nesdílejte jej.
+
+```sh
+printf '%s' "$OSMRUKOU_TO" | node _worker/config.mjs
+wrangler deploy --dry-run --config .wrangler/form.json
+wrangler deploy --config .wrangler/form.json
+```
+
+Video v `poptavky.mp4` je webová kopie `vystup/osmrukou-tiktok/cekajici-poptavky.mp4` z repozitáře propagace. Náhled `poptavky.webp` vychází z první scény.
 
 ## Licence
 

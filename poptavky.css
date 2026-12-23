@@ -1,0 +1,42 @@
+.top { top: 0; background: var(--bg); }
+.top-in { min-height: 72px; }
+.brand { gap: 10px; font-size: 1.15rem; font-weight: 750; letter-spacing: -.05em; }
+.top .btn { padding: 11px 16px; font-size: .9rem; }
+.uvod { background: radial-gradient(ellipse at 75% 40%, #13322e80, transparent 50%); padding: 56px 0; }
+.dvojice { display: grid; align-items: center; grid-template-columns: 1.2fr 1fr; gap: 6%; }
+.dvojice > * { min-width: 0; }
+.oblast, .kroky h3, h1 span, .autor a { color: var(--accent); }
+.oblast { font-size: .94rem; font-weight: 650; }
+h1 { font-size: clamp(2.4rem, 5vw, 4.25rem); line-height: 1.08; }
+.popis { font-size: 1.18rem; }
+p, figcaption, footer { color: var(--muted); }
+.cena-ukolu { font-weight: 700; color: var(--text); margin-top: 1.8em; }
+.drobne, figcaption, footer { font-size: .86rem; }
+.drobne { margin: 12px 0 0; }
+figure { margin: 0 auto; text-align: center; }
+video { display: block; width: min(100%, 310px); height: auto; margin: auto; border: 1px solid var(--line-strong); border-radius: 24px; background: #101617; box-shadow: 0 24px 70px #0005; }
+figcaption { margin-top: 12px; }
+.kroky { display: grid; grid-template-columns: repeat(3, 1fr); gap: 32px; margin-top: 36px; }
+.kroky p { margin: 0; }
+.autor { display: flex; align-items: center; gap: 14px; margin-top: 28px; }
+.autor img { border-radius: 50%; }
+.schranka { padding: clamp(20px, 3vw, 36px); border: 1px solid var(--line-strong); border-radius: 22px; background: var(--surface); }
+label { font-weight: 650; }
+input, textarea { display: block; width: 100%; background: var(--bg); border: 1px solid #676970; color: var(--text); border-radius: 10px; font: inherit; margin-top: 8px; padding: 12px; resize: vertical; }
+input { margin-bottom: 20px; }
+input::placeholder, textarea::placeholder { color: #a4a8ae; }
+input:focus, textarea:focus { outline: 2px solid var(--accent); }
+form .btn { width: 100%; margin-top: 20px; }
+form .btn:disabled { cursor: progress; opacity: .7; }
+#stav { margin: 16px 0 0; color: var(--text); }
+#stav:empty { margin: 0; }
+footer.wrap { padding-block: 28px; border-top: 1px solid var(--line); }
+@media (max-width: 760px) {
+  .dvojice, .kroky { grid-template-columns: 1fr; gap: 32px; }
+  .uvod, section { padding: 44px 0; }
+  .popis { font-size: 1.04rem; }
+  .top-in { min-height: 64px; gap: 6px; }
+  .top .btn { padding: 11px 10px; font-size: .82rem; }
+  .brand { gap: 5px; font-size: 1rem; }
+  .uvod .btn { width: 100%; }
+}
