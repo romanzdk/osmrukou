@@ -1,4 +1,12 @@
 const origin = 'https://osmrukou.cz';
+const services = new Map([
+  ['faktury', 'Faktury do tabulky'],
+  ['soubory', 'Úklid souborů'],
+  ['skoleni-ai', 'Školení AI'],
+  ['asistent', 'AI asistent'],
+  ['zapisy', 'Zápisy ze schůzek'],
+  ['poptavky', 'Nevyřízené poptávky']
+]);
 const headers = {
   'Access-Control-Allow-Origin': origin,
   'Access-Control-Allow-Methods': 'POST',
@@ -27,19 +35,21 @@ export default {
     }
     let data;
     try { data = JSON.parse(raw + decoder.decode()); } catch { return response(400); }
-    const { email, message, source = '', website } = data || {};
+    const { email, message, source = '', service = '', website } = data || {};
     if (website || typeof email !== 'string' || email.length > 254 ||
         !/^[a-z0-9._%+'-]+@[a-z0-9-]+(?:\.[a-z0-9-]+)+$/i.test(email) ||
         typeof message !== 'string' || !message.trim() || message.length > 1500 ||
-        typeof source !== 'string' || !/^[a-z0-9-]{0,30}$/.test(source)) return response(400);
+        typeof source !== 'string' || !/^[a-z0-9-]{0,30}$/.test(source) ||
+        typeof service !== 'string' || (service && !services.has(service))) return response(400);
 
+    const serviceLabel = service ? services.get(service) : '';
     try {
       await env.EMAIL.send({
         from: 'chci@osmrukou.cz',
         to: env.TO,
         replyTo: email,
-        subject: 'Osm rukou – formulář' + (source ? ' (z: ' + source + ')' : ''),
-        text: 'Kontakt: ' + email + '\n\n' + message.trim()
+        subject: 'Osm rukou – formulář' + (serviceLabel ? ' – ' + serviceLabel : '') + (source ? ' (z: ' + source + ')' : ''),
+        text: 'Kontakt: ' + email + (serviceLabel ? '\nSlužba: ' + serviceLabel : '') + '\n\n' + message.trim()
       });
     } catch {
       return response(502);

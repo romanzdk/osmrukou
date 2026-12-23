@@ -33,9 +33,15 @@ nasazení konkrétního commitu ověříte v *Settings → Pages* nebo přes
 `gh api 'repos/romanzdk/osmrukou/pages/builds?per_page=1'` (`status: "built"`
 a shoda pole `commit` s `HEAD` na `main`).
 
+## Stránky služeb
+
+Rozcestník `#sluzby-rozcestnik` směřuje na šest samostatných stránek. Každá používá stejný název pro HTML, video MP4, náhled WebP a hodnotu `data-service` na formuláři. Při rozšíření doplňte také mapu služeb ve Workeru, sitemapu a seznam v testu. Worker se musí nasadit dříve než formuláře s novými identifikátory.
+
+Spusťte `uv run _tests/sluzby.py` z kořene projektu. Test otevře místní soubory v Brave nebo Chromium při šířkách 320, 390 a 1280 px. Síťové požadavky nahrazuje lokálními odpověďmi, včetně odeslání dotazu. Vyžaduje nainstalovaný Brave nebo Chromium pro Playwright.
+
 ## Kontaktní formulář
 
-`poptavky.js` předává e-mail, zprávu a volitelný zdroj `?z=` přímo Workeru na `osmrukou-kontakt.romanzdk.workers.dev/poptavka`. Příjemce určuje nasazení, nikdy požadavek návštěvníka. Jde o stejný ověřený cíl jako u přeposílání pro chci@osmrukou.cz. Poptávky v Gmailu hledejte také podle předmětu „Osm rukou – formulář“. Není-li dostupný JavaScript, zůstává přímý e-mail.
+`poptavky.js` předává e-mail, zprávu, označení služby a volitelný zdroj `?z=` přímo Workeru na `osmrukou-kontakt.romanzdk.workers.dev/poptavka`. Příjemce určuje nasazení, nikdy požadavek návštěvníka. Jde o stejný ověřený cíl jako u přeposílání pro chci@osmrukou.cz. Poptávky v Gmailu hledejte také podle předmětu „Osm rukou – formulář“. Není-li dostupný JavaScript, zůstává přímý e-mail.
 
 GitHub Pages složku `_worker` nepublikuje. Po změně serveru nejprve spusťte testy a nasaďte Worker přes přihlášený Wrangler 4.171.1 nebo novější. Ověřenou adresu poskytněte na standardním vstupu generátoru, například z lokální proměnné prostředí. Výstup Wrangleru obsahuje cíl, nesdílejte jej.
 
@@ -45,7 +51,7 @@ wrangler deploy --dry-run --config .wrangler/form.json
 wrangler deploy --config .wrangler/form.json
 ```
 
-Video v `poptavky.mp4` je webová kopie `vystup/osmrukou-tiktok/cekajici-poptavky.mp4` z repozitáře propagace. Náhled `poptavky.webp` vychází z první scény.
+Webové kopie videí pocházejí z `vystup/osmrukou-tiktok/` v repozitáři propagace. Původní `cekajici-poptavky.mp4` je zde jako `poptavky.mp4`. Náhledy WebP vycházejí z první scény každého videa.
 
 ## Licence
 

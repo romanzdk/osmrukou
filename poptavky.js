@@ -14,6 +14,10 @@ form.addEventListener('submit', async event => {
     form.elements.message.focus();
     return;
   }
+  const service = form.dataset?.service?.trim() || '';
+  const payload = { ...data, source };
+  if (service) payload.service = service;
+  else delete payload.service;
   button.disabled = true;
   status.textContent = 'Odesílám…';
   const controller = new AbortController();
@@ -22,7 +26,7 @@ form.addEventListener('submit', async event => {
     const reply = await fetch(endpoint, {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({ ...data, source }),
+      body: JSON.stringify(payload),
       signal: controller.signal,
       referrerPolicy: 'no-referrer'
     });

@@ -53,3 +53,170 @@ test('povolí preflight, odmítne cizí původ, chybná data a spam', async () =
 test('chyba při doručení nevrací úspěch', async () => {
   assert.equal((await submit(sample, { fail: true })).result.status, 502);
 });
+
+test('zachová kompatibilitu bez služby (obecný dotaz i bez zdroje)', async () => {
+  for (const payload of [
+    { email: sample.email, message: sample.message },
+    { email: sample.email, message: sample.message, service: '' }
+  ]) {
+    const { sent, result } = await submit(payload);
+    assert.equal(result.status, 204);
+    assert.equal(sent.length, 1);
+    assert.equal(sent[0].subject, 'Osm rukou – formulář');
+    assert.equal(sent[0].text, `Kontakt: ${sample.email}\n\n${sample.message}`);
+  }
+
+  const { sent, result } = await submit(sample);
+  assert.equal(result.status, 204);
+  assert.equal(sent[0].subject, 'Osm rukou – formulář (z: partner-web)');
+  assert.equal(sent[0].text, `Kontakt: ${sample.email}\n\n${sample.message}`);
+});
+
+test('povolí jen serverové české popisky služeb a zachová vyhledatelný předmět i zdroj', async () => {
+  const expected = [
+    ['faktury', 'Faktury do tabulky'],
+    ['soubory', 'Úklid souborů'],
+    ['skoleni-ai', 'Školení AI'],
+    ['asistent', 'AI asistent'],
+    ['zapisy', 'Zápisy ze schůzek'],
+    ['poptavky', 'Nevyřízené poptávky']
+  ];
+
+  for (const [service, label] of expected) {
+    const withSource = await submit({ ...sample, service });
+    assert.equal(withSource.result.status, 204, service);
+    assert.equal(withSource.sent.length, 1);
+    assert.ok(withSource.sent[0].subject.includes('Osm rukou – formulář'));
+    assert.equal(withSource.sent[0].subject, `Osm rukou – formulář – ${label} (z: partner-web)`);
+    assert.equal(
+      withSource.sent[0].text,
+      `Kontakt: ${sample.email}\nSlužba: ${label}\n\n${sample.message}`
+    );
+
+    const withoutSource = await submit({ email: sample.email, message: sample.message, service });
+    assert.equal(withoutSource.result.status, 204, service);
+    assert.equal(withoutSource.sent[0].subject, `Osm rukou – formulář – ${label}`);
+    assert.equal(
+      withoutSource.sent[0].text,
+      `Kontakt: ${sample.email}\nSlužba: ${label}\n\n${sample.message}`
+    );
+  }
+});
+
+test('odmítne neplatnou nebo cizí službu včetně nepovolených typů a prototypových klíčů', async () => {
+  for (const service of [
+    'neznama',
+    'FAKTURY',
+    ' faktury',
+    'faktury ',
+    '   ',
+    'faktury\r\nBcc: x@y.cz',
+    'poptavky\nX-Inject: 1',
+    'toString',
+    '__proto__',
+    'constructor',
+    'hasOwnProperty',
+    'valueOf',
+    null,
+    123,
+    true,
+    false,
+    ['faktury'],
+    { service: 'faktury' }
+  ]) {
+    const { sent, result } = await submit({ ...sample, service });
+    assert.equal(result.status, 400, `service=${JSON.stringify(service)}`);
+    assert.equal(sent.length, 0);
+  }
+});
+
+test('poptavky.js pošle dataset.service a zachová source, kompatibilitu bez služby i ochranu soukromí', async t => {
+  const prev = {
+    location: globalThis.location,
+    document: globalThis.document,
+    FormData: globalThis.FormData,
+    fetch: globalThis.fetch
+  };
+  t.after(() => {
+    for (const [k, v] of Object.entries(prev)) {
+      if (v === undefined) delete globalThis[k];
+      else globalThis[k] = v;
+    }
+  });
+
+  let onSubmit;
+  const button = { disabled: false };
+  const status = { textContent: '', focused: false, focus() { this.focused = true; } };
+  const form = {
+    hidden: true,
+    dataset: { service: 'faktury' },
+    elements: { message: { focus() {} } },
+    _fields: { email: sample.email, message: sample.message, website: '' },
+    resetCalled: 0,
+    querySelector(sel) { return sel === 'button' ? button : null; },
+    addEventListener(type, fn) { if (type === 'submit') onSubmit = fn; },
+    reset() { this.resetCalled++; }
+  };
+
+  globalThis.location = { search: '?z=Partner-Web' };
+  globalThis.document = {
+    querySelector(sel) { return sel === 'form' ? form : null; },
+    querySelectorAll() { return []; },
+    getElementById(id) { return id === 'stav' ? status : null; },
+    addEventListener() {}
+  };
+  globalThis.FormData = class {
+    constructor(target) { return Object.entries(target._fields); }
+  };
+
+  const requests = [];
+  const sent = [];
+  const env = {
+    TO: 'owner@example.net',
+    LIMIT: { limit: async () => ({ success: true }) },
+    EMAIL: { send: async mail => { sent.push(mail); } }
+  };
+  globalThis.fetch = async (url, options) => {
+    requests.push({ url, options, body: JSON.parse(options.body) });
+    return worker.fetch(new Request(url, {
+      method: options.method,
+      headers: { origin, ...options.headers },
+      body: options.body
+    }), env);
+  };
+
+  await import('../poptavky.js');
+  assert.equal(form.hidden, false);
+
+  await onSubmit({ preventDefault() {} });
+  assert.equal(requests.length, 1);
+  assert.equal(requests[0].options.referrerPolicy, 'no-referrer');
+  assert.equal(requests[0].body.source, 'partner-web');
+  assert.equal(requests[0].body.service, 'faktury');
+  assert.equal(sent.length, 1);
+  assert.equal(sent[0].subject, 'Osm rukou – formulář – Faktury do tabulky (z: partner-web)');
+  assert.equal(form.hidden, true);
+  assert.equal(form.resetCalled, 1);
+  assert.equal(button.disabled, false);
+
+  // Obecný formulář bez data-service nesmí posílat neplatnou službu a musí projít
+  form.hidden = false;
+  form.dataset = {};
+  form._fields = { email: sample.email, message: sample.message, website: '' };
+  await onSubmit({ preventDefault() {} });
+  assert.equal(requests.length, 2);
+  assert.equal('service' in requests[1].body, false);
+  assert.equal(requests[1].body.source, 'partner-web');
+  assert.equal(sent.length, 2);
+  assert.equal(sent[1].subject, 'Osm rukou – formulář (z: partner-web)');
+  assert.equal(form.hidden, true);
+
+  // Neplatná hodnota data-service se nepropíše do e-mailu a formulář zůstane viditelný
+  form.hidden = false;
+  form.dataset = { service: 'neznama' };
+  await onSubmit({ preventDefault() {} });
+  assert.equal(requests.length, 3);
+  assert.equal(sent.length, 2);
+  assert.equal(form.hidden, false);
+  assert.match(status.textContent, /Zkontrolujte/);
+});
