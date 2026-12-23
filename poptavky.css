@@ -40,3 +40,9 @@ footer.wrap { padding-block: 28px; border-top: 1px solid var(--line); }
   .brand { gap: 5px; font-size: 1rem; }
   .uvod .btn { width: 100%; }
 }
+.service-faq { border-bottom: 1px solid var(--line); }
+.service-faq .wrap { max-width: 960px; }
+.service-faq details { border-top: 1px solid var(--line); }
+.service-faq summary { cursor: pointer; font-weight: 650; padding: 18px 0; }
+.service-faq summary::marker { color: var(--accent); }
+.service-faq details p { max-width: 68ch; margin-bottom: 24px; }

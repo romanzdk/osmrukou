@@ -70,6 +70,23 @@
         </div>
       </div>
     </section>
+    <section class="service-faq">
+      <div class="wrap">
+        <h2>Než se pustíme do nastavení</h2>
+        <details>
+          <summary>Musím přejít na jiný e-mail?</summary>
+          <p>Nejdřív se podíváme, co zvládne vaše současná schránka. Někdy stačí nastavit pravidla a štítky. Pokud potřebujete další nástroj, probereme jeho cenu předem.</p>
+        </details>
+        <details>
+          <summary>Jak se pozná, že jsem zákazníkovi zavolal?</summary>
+          <p>Po hovoru zprávu sami označíte jako vyřízenou. V ukázce se hovory nenahrávají ani automaticky nesledují. U společné schránky ověříme, že stav vidí i kolega.</p>
+        </details>
+        <details>
+          <summary>Co když se zpráva zařadí špatně?</summary>
+          <p>Ukážu vám, jak ji vrátit mezi čekající poptávky. Než přehled začnete používat, vyzkoušíme i neobvyklé zprávy a domluvíme se, co kontrolovat ručně.</p>
+        </details>
+      </div>
+    </section>
     <section id="kontakt">
       <div class="wrap dvojice">
         <div>
@@ -83,7 +100,7 @@
           </div>
         </div>
         <div class="schranka">
-          <form hidden method="post">
+          <form data-service="poptavky" hidden method="post">
             <label for="email">Váš e-mail</label>
             <input id="email" name="email" type="email" required autocomplete="email" maxlength="254" placeholder="napriklad@firma.cz">
             <label for="message">S čím potřebujete pomoct?</label>
@@ -99,7 +116,7 @@
       </div>
     </section>
   </main>
-  <footer class="wrap"><a href="./">Všechny služby Osm rukou</a> · <a href="ochrana-udaju.html">Ochrana osobních údajů</a> · Roman Žydyk, IČO 09680357</footer>
+  <footer class="wrap"><a href="./#sluzby-rozcestnik">Všechny služby Osm rukou</a> · <a href="ochrana-udaju.html">Ochrana osobních údajů</a> · Roman Žydyk, IČO 09680357</footer>
   <script type="module" src="poptavky.js"></script>
   <script type="module" src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "474c8d73935e44f69ce0ac6251cd7081"}'></script>
 </body>
