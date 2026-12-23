@@ -1,6 +1,10 @@
 // Read from the URL only (no storage), so it needs no consent under the cookie rules.
 const z = (new URLSearchParams(location.search).get('z') || '').toLowerCase();
-const source = /^[a-z0-9-]{1,30}$/.test(z) ? z : '';
+export const source = /^[a-z0-9-]{1,30}$/.test(z) ? z : '';
+
+if (source) {
+  document.querySelectorAll('a[data-poptavky]').forEach(link => { link.search = '?z=' + source; });
+}
 
 export function mailHref(subject) {
   const s = source ? `${subject} (z: ${source})` : subject;
