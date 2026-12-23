@@ -3,7 +3,11 @@ const z = (new URLSearchParams(location.search).get('z') || '').toLowerCase();
 export const source = /^[a-z0-9-]{1,30}$/.test(z) ? z : '';
 
 if (source) {
-  document.querySelectorAll('a[data-poptavky]').forEach(link => { link.search = '?z=' + source; });
+  document.querySelectorAll('a[data-zdroj], a[href="./#sluzby-rozcestnik"]').forEach((link) => {
+    const params = new URLSearchParams(link.search);
+    params.set('z', source);
+    link.search = '?' + params.toString();
+  });
 }
 
 export function mailHref(subject) {
