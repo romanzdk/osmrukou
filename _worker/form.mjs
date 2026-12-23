@@ -5,7 +5,8 @@ const services = new Map([
   ['skoleni-ai', 'Školení AI'],
   ['asistent', 'AI asistent'],
   ['zapisy', 'Zápisy ze schůzek'],
-  ['poptavky', 'Nevyřízené poptávky']
+  ['poptavky', 'Nevyřízené poptávky'],
+  ['partneri', 'Partnerská spolupráce']
 ]);
 const headers = {
   'Access-Control-Allow-Origin': origin,

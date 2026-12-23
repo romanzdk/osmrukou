@@ -74,13 +74,39 @@ def check(browser, width):
         expect(page.locator("form")).to_be_hidden()
         assert not errors, errors
     assert len(titles) == len(SLUGS) and len(sent) == 2 * len(SLUGS)
+
+    partner_url = SITE + "partneri.html"
+    page.goto(SITE + "?z=Partner-Web")
+    foot_links = page.locator(".foot-links a").evaluate_all("links => links.map(a => a.href)")
+    assert partner_url + "?z=partner-web" in foot_links
+    page.goto(partner_url + "?z=partner-web")
+    expect(page.locator("form")).to_be_visible()
+    expect(page.locator("h1")).to_have_count(1)
+    expect(page.locator('link[rel="canonical"]')).to_have_attribute("href", partner_url)
+    assert page.title() not in titles
+    assert page.evaluate("document.documentElement.scrollWidth <= innerWidth"), (width, "partneri")
+    faq = page.locator(".service-faq details")
+    assert faq.count() >= 4
+    faq.first.locator("summary").click()
+    assert faq.first.evaluate("el => el.open")
+    page.locator("#email").fill("partner@example.org")
+    message = page.locator("textarea")
+    message.fill("Test partnerství")
+    for status, phrase in [(502, "nepodařilo"), (204, "Děkuji")]:
+        page.locator('button[type="submit"]').click()
+        expect(page.locator("#stav")).to_contain_text(phrase)
+        assert sent[-1]["source"] == "partner-web" and sent[-1]["service"] == "partneri"
+        if status == 502:
+            expect(message).to_have_value("Test partnerství")
+    expect(page.locator("form")).to_be_hidden()
+    assert not errors, errors
     page.close()
     print(f"{width} px OK")
 
 
 if __name__ == "__main__":
     urls = {e.text for e in ElementTree.parse(ROOT / "sitemap.xml").iterfind(".//{*}loc")}
-    assert {SITE + slug + ".html" for slug in SLUGS} <= urls
+    assert {SITE + slug + ".html" for slug in (*SLUGS, "partneri")} <= urls
     with sync_playwright() as pw:
         browser = pw.chromium.launch(executable_path=shutil.which("brave-browser"))
         for width in (320, 390, 1280):

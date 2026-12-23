@@ -79,7 +79,8 @@ test('povolí jen serverové české popisky služeb a zachová vyhledatelný p�
     ['skoleni-ai', 'Školení AI'],
     ['asistent', 'AI asistent'],
     ['zapisy', 'Zápisy ze schůzek'],
-    ['poptavky', 'Nevyřízené poptávky']
+    ['poptavky', 'Nevyřízené poptávky'],
+    ['partneri', 'Partnerská spolupráce']
   ];
 
   for (const [service, label] of expected) {
