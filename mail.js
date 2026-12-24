@@ -17,7 +17,9 @@ export function mailHref(subject) {
 
 document.addEventListener('click', (e) => {
   const el = e.target.closest('.js-mail');
-  if (el) window.location.href = mailHref(el.dataset.subject || 'Osm rukou');
+  if (!el) return;
+  e.preventDefault();
+  window.location.href = mailHref(el.dataset.subject || 'Osm rukou');
 });
 
 document.querySelectorAll('.js-copy').forEach((b) => {
