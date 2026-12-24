@@ -6,6 +6,7 @@
 
 import re
 import shutil
+import sys
 from pathlib import Path
 from urllib.parse import urlparse
 from xml.etree import ElementTree
@@ -14,6 +15,7 @@ from playwright.sync_api import expect, sync_playwright
 
 ROOT = Path(__file__).resolve().parents[1]
 SITE = "https://osmrukou.cz/"
+THANKS = SITE + "dekujeme.html"
 SLUGS = ("poptavky", "faktury", "soubory", "skoleni-ai", "asistent", "zapisy")
 
 
@@ -51,6 +53,23 @@ def check(browser, width):
             expect(page.locator(body)).to_be_hidden()
             page.locator(heading + " button").click()
         expect(page.locator(body)).to_be_visible()
+    for cta in page.locator('main a[href="#kontakt"], .top a[href="#kontakt"]').all():
+        assert "js-mail" not in (cta.get_attribute("class") or "")
+    page.locator("#email").fill("uvod@example.org")
+    page.locator("#message").fill("Test z úvodu")
+    for status in (502, 204):
+        page.locator('.cta-form button[type="submit"]').click()
+        if status == 502:
+            expect(page.locator("#stav")).to_contain_text("nepodařilo")
+            expect(page.locator("#message")).to_have_value("Test z úvodu")
+        else:
+            page.wait_for_url(THANKS)
+        assert sent[-1]["source"] == "partner-web" and "service" not in sent[-1]
+    expect(page.locator("h1")).to_contain_text("Děkuji")
+    expect(page.locator('meta[name="robots"]')).to_have_attribute("content", "noindex")
+    expect(page.locator("script[data-cf-beacon]")).to_have_count(1)
+    assert page.evaluate("document.documentElement.scrollWidth <= innerWidth"), (width, "dekujeme")
+    sent.clear()
     titles = set()
     for slug in SLUGS:
         url = SITE + slug + ".html"
@@ -73,13 +92,14 @@ def check(browser, width):
         page.locator("#email").fill("test@example.org")
         message = page.locator("textarea")
         message.fill("Test bez doručení")
-        for status, phrase in [(502, "nepodařilo"), (204, "Děkuji")]:
+        for status in (502, 204):
             page.locator('button[type="submit"]').click()
-            expect(page.locator("#stav")).to_contain_text(phrase)
-            assert sent[-1]["source"] == "partner-web" and sent[-1]["service"] == slug
             if status == 502:
+                expect(page.locator("#stav")).to_contain_text("nepodařilo")
                 expect(message).to_have_value("Test bez doručení")
-        expect(page.locator("form")).to_be_hidden()
+            else:
+                page.wait_for_url(THANKS)
+            assert sent[-1]["source"] == "partner-web" and sent[-1]["service"] == slug
         assert not errors, errors
     assert len(titles) == len(SLUGS) and len(sent) == 2 * len(SLUGS)
 
@@ -100,13 +120,14 @@ def check(browser, width):
     page.locator("#email").fill("partner@example.org")
     message = page.locator("textarea")
     message.fill("Test partnerství")
-    for status, phrase in [(502, "nepodařilo"), (204, "Děkuji")]:
+    for status in (502, 204):
         page.locator('button[type="submit"]').click()
-        expect(page.locator("#stav")).to_contain_text(phrase)
-        assert sent[-1]["source"] == "partner-web" and sent[-1]["service"] == "partneri"
         if status == 502:
+            expect(page.locator("#stav")).to_contain_text("nepodařilo")
             expect(message).to_have_value("Test partnerství")
-    expect(page.locator("form")).to_be_hidden()
+        else:
+            page.wait_for_url(THANKS)
+        assert sent[-1]["source"] == "partner-web" and sent[-1]["service"] == "partneri"
     assert not errors, errors
 
     checklist_url = SITE + "checklist.html"
@@ -132,7 +153,7 @@ def check(browser, width):
     page.locator("textarea").fill("Zasekli jsme se u bodu 5")
     status = 204
     page.locator('button[type="submit"]').click()
-    expect(page.locator("#stav")).to_contain_text("Děkuji")
+    page.wait_for_url(THANKS)
     assert sent[-1]["source"] == "partner-web" and sent[-1]["service"] == "checklist"
     assert not errors, errors
     page.close()
@@ -144,6 +165,6 @@ if __name__ == "__main__":
     assert {SITE + slug + ".html" for slug in (*SLUGS, "partneri", "checklist")} <= urls
     with sync_playwright() as pw:
         browser = pw.chromium.launch(executable_path=shutil.which("brave-browser"))
-        for width in (320, 390, 1280):
+        for width in map(int, sys.argv[1:] or (320, 390, 1280)):
             check(browser, width)
         browser.close()

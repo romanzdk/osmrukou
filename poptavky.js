@@ -32,8 +32,9 @@ form.addEventListener('submit', async event => {
     });
     if (reply.status === 204) {
       form.reset();
-      form.hidden = true;
-      status.textContent = 'Děkuji za zprávu. Ozvu se vám e-mailem. Roman Žydyk';
+      status.textContent = 'Odesláno, děkuji.';
+      // Vlastní adresa umožní spočítat odeslané dotazy v Cloudflare Web Analytics bez cookies.
+      location.assign('dekujeme.html');
     } else if (reply.status === 400) {
       status.textContent = 'Zkontrolujte prosím e-mail a text zprávy.';
     } else if (reply.status === 429) {

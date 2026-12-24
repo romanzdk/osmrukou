@@ -160,7 +160,8 @@ test('poptavky.js pošle dataset.service a zachová source, kompatibilitu bez sl
     reset() { this.resetCalled++; }
   };
 
-  globalThis.location = { search: '?z=Partner-Web' };
+  const visited = [];
+  globalThis.location = { search: '?z=Partner-Web', assign: url => visited.push(url) };
   globalThis.document = {
     querySelector(sel) { return sel === 'form' ? form : null; },
     querySelectorAll() { return []; },
@@ -197,12 +198,11 @@ test('poptavky.js pošle dataset.service a zachová source, kompatibilitu bez sl
   assert.equal(requests[0].body.service, 'faktury');
   assert.equal(sent.length, 1);
   assert.equal(sent[0].subject, 'Osm rukou – formulář – Faktury do tabulky (z: partner-web)');
-  assert.equal(form.hidden, true);
+  assert.deepEqual(visited, ['dekujeme.html']);
   assert.equal(form.resetCalled, 1);
   assert.equal(button.disabled, false);
 
   // Obecný formulář bez data-service nesmí posílat neplatnou službu a musí projít
-  form.hidden = false;
   form.dataset = {};
   form._fields = { email: sample.email, message: sample.message, website: '' };
   await onSubmit({ preventDefault() {} });
@@ -211,14 +211,14 @@ test('poptavky.js pošle dataset.service a zachová source, kompatibilitu bez sl
   assert.equal(requests[1].body.source, 'partner-web');
   assert.equal(sent.length, 2);
   assert.equal(sent[1].subject, 'Osm rukou – formulář (z: partner-web)');
-  assert.equal(form.hidden, true);
+  assert.deepEqual(visited, ['dekujeme.html', 'dekujeme.html']);
 
   // Neplatná hodnota data-service se nepropíše do e-mailu a formulář zůstane viditelný
-  form.hidden = false;
   form.dataset = { service: 'neznama' };
   await onSubmit({ preventDefault() {} });
   assert.equal(requests.length, 3);
   assert.equal(sent.length, 2);
+  assert.equal(visited.length, 2);
   assert.equal(form.hidden, false);
   assert.match(status.textContent, /Zkontrolujte/);
 });
