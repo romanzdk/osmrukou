@@ -556,6 +556,8 @@ nav a:hover { color: var(--text); }
   color: var(--deep-muted);
   font-size: 1.05rem;
 }
+.cta-card .btn { vertical-align: middle; }
+.cta-card .btn-ghost { margin-left: 8px; }
 .cta-card .mail-alt { margin: 16px auto 0; font-size: .95rem; }
 .cta-card .mail-alt a, .cta-card .mail-alt .linkish { display: inline-flex; align-items: center; min-height: 44px; color: inherit; text-decoration: underline; text-underline-offset: 3px; }
 .cta-card .mail-alt .linkish { margin: 0 4px; }
@@ -1000,6 +1002,7 @@ body.wire {
   .cta-card h2 { color: inherit; margin-bottom: 12px; }
   .cta-card p { margin: 0 0 20px; color: inherit; }
   .cta-card .btn-light { width: 100%; min-height: 56px; border-radius: 999px; background: #08090a; color: #fafafa; box-shadow: none; }
+  .cta-card .btn-ghost { width: 100%; min-height: 56px; margin: 12px 0 0; border-radius: 999px; border-color: #06201c; background: transparent; color: #06201c; box-shadow: none; }
   .cta-card .btn:focus-visible, .cta-card a:focus-visible, .cta-card .linkish:focus-visible { outline-color: #06201c; }
   .cta-card .mail-alt .linkish { margin: 0; }
 }
