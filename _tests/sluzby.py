@@ -44,6 +44,13 @@ def check(browser, width):
     expect(directory).to_be_visible()
     links = directory.locator("a").evaluate_all("links => links.map(a => a.href)")
     assert page.evaluate("document.documentElement.scrollWidth <= innerWidth")
+    for price in page.locator("#sluzby .cena").all():
+        expect(price).to_be_visible()
+    for heading, body in (("#proc-osm h2", "#proc-osm-obsah"), (".proof-head h3", "#praxe")):
+        if width <= 640:
+            expect(page.locator(body)).to_be_hidden()
+            page.locator(heading + " button").click()
+        expect(page.locator(body)).to_be_visible()
     titles = set()
     for slug in SLUGS:
         url = SITE + slug + ".html"
