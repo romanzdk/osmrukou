@@ -4,6 +4,7 @@
 # ///
 """Exercise local service pages in a browser with all network requests intercepted."""
 
+import re
 import shutil
 from pathlib import Path
 from urllib.parse import urlparse
@@ -100,13 +101,40 @@ def check(browser, width):
             expect(message).to_have_value("Test partnerství")
     expect(page.locator("form")).to_be_hidden()
     assert not errors, errors
+
+    checklist_url = SITE + "checklist.html"
+    page.goto(SITE + "?z=Partner-Web")
+    foot_links = page.locator(".foot-links a").evaluate_all("links => links.map(a => a.href)")
+    assert checklist_url + "?z=partner-web" in foot_links
+    page.goto(checklist_url + "?z=partner-web")
+    expect(page.locator("h1")).to_have_count(1)
+    expect(page.locator('link[rel="canonical"]')).to_have_attribute("href", checklist_url)
+    assert page.evaluate("document.documentElement.scrollWidth <= innerWidth"), (width, "checklist")
+    boxes = page.locator(".checklist input")
+    expect(boxes).to_have_count(10)
+    page.locator(".checklist label").first.click()
+    expect(boxes.first).to_be_checked()
+    expect(page.locator(".js-copy")).to_have_attribute("data-copy", checklist_url)
+    expect(page.locator(".js-copy")).to_be_visible()
+    page.evaluate("window.print = () => { window.printed = true }")
+    page.locator("#tisk").click()
+    assert page.evaluate("window.printed")
+    pdf = page.pdf(format="A4", print_background=True)
+    assert len(re.findall(rb"/Type\s*/Page\b", pdf)) == 1
+    page.locator("#email").fill("test@example.org")
+    page.locator("textarea").fill("Zasekli jsme se u bodu 5")
+    status = 204
+    page.locator('button[type="submit"]').click()
+    expect(page.locator("#stav")).to_contain_text("Děkuji")
+    assert sent[-1]["source"] == "partner-web" and sent[-1]["service"] == "checklist"
+    assert not errors, errors
     page.close()
     print(f"{width} px OK")
 
 
 if __name__ == "__main__":
     urls = {e.text for e in ElementTree.parse(ROOT / "sitemap.xml").iterfind(".//{*}loc")}
-    assert {SITE + slug + ".html" for slug in (*SLUGS, "partneri")} <= urls
+    assert {SITE + slug + ".html" for slug in (*SLUGS, "partneri", "checklist")} <= urls
     with sync_playwright() as pw:
         browser = pw.chromium.launch(executable_path=shutil.which("brave-browser"))
         for width in (320, 390, 1280):

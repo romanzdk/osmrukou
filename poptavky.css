@@ -46,3 +46,24 @@ footer.wrap { padding-block: 28px; border-top: 1px solid var(--line); }
 .service-faq summary { cursor: pointer; font-weight: 650; padding: 18px 0; }
 .service-faq summary::marker { color: var(--accent); }
 .service-faq details p { max-width: 68ch; margin-bottom: 24px; }
+.akce { display: flex; flex-wrap: wrap; gap: 12px; }
+.checklist { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; margin-top: 36px; }
+.checklist > div { padding: clamp(20px, 3vw, 32px); border: 1px solid var(--line-strong); border-radius: 22px; background: var(--surface); }
+.checklist h2 { font-size: 1.35rem; }
+.checklist ol { margin: 0; padding-left: 1.6em; }
+.checklist li::marker { color: var(--accent); font-weight: 700; }
+.checklist label { display: block; position: relative; padding: 10px 0 10px 38px; font-weight: 400; cursor: pointer; }
+.checklist input { position: absolute; left: 4px; top: 12px; width: 22px; height: 22px; margin: 0; accent-color: var(--accent); }
+.jen-tisk { display: none; }
+@media (max-width: 760px) { .checklist { grid-template-columns: 1fr; } }
+@media print {
+  body:has(.checklist) { --bg: #fff; --surface: #fff; --text: #000; --muted: #333; --accent: #000; --line-strong: #999; background: #fff; color: #000; }
+  body:has(.checklist) :is(.top, .akce, #kontakt, footer) { display: none; }
+  body:has(.checklist) .uvod { background: none; padding: 0; }
+  body:has(.checklist) h1 { font-size: 2rem; }
+  .checklist { grid-template-columns: 1fr; gap: 12px; margin-top: 16px; }
+  .checklist > div { padding: 12px 20px; break-inside: avoid; }
+  .checklist label { padding-block: 4px; }
+  .checklist input { top: 6px; color-scheme: light; }
+  .jen-tisk { display: block; margin: 16px 0 0; }
+}

@@ -35,7 +35,7 @@ a shoda pole `commit` s `HEAD` na `main`).
 
 ## Stránky služeb
 
-Rozcestník `#sluzby-rozcestnik` směřuje na šest samostatných stránek. Každá používá stejný název pro HTML, video MP4, náhled WebP a hodnotu `data-service` na formuláři. Pro doporučení od partnerů existuje také samostatná stránka `partneri.html` (`data-service="partneri"`, bez videa). Při rozšíření doplňte také mapu služeb ve Workeru, sitemapu a seznam v testu. Worker se musí nasadit dříve než formuláře s novými identifikátory.
+Rozcestník `#sluzby-rozcestnik` směřuje na šest samostatných stránek. Každá používá stejný název pro HTML, video MP4, náhled WebP a hodnotu `data-service` na formuláři. Pro doporučení od partnerů existuje také samostatná stránka `partneri.html` (`data-service="partneri"`, bez videa). Stránka `checklist.html` (`data-service="checklist"`) je k tisku na jednu A4 a k přeposlání, bez sběru e-mailů. Při rozšíření doplňte také mapu služeb ve Workeru, sitemapu a seznam v testu. Worker se musí nasadit dříve než formuláře s novými identifikátory.
 
 Spusťte `uv run _tests/sluzby.py` z kořene projektu. Test otevře místní soubory v Brave nebo Chromium při šířkách 320, 390 a 1280 px. Síťové požadavky nahrazuje lokálními odpověďmi, včetně odeslání dotazu. Vyžaduje nainstalovaný Brave nebo Chromium pro Playwright.
 
