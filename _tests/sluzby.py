@@ -55,6 +55,20 @@ def check(browser, width):
         expect(page.locator(body)).to_be_visible()
     for cta in page.locator('main a[href="#kontakt"], .top a[href="#kontakt"]').all():
         assert "js-mail" not in (cta.get_attribute("class") or "")
+    hero_cta = page.locator(".hero-cta")
+    expect(hero_cta).to_be_visible()
+    expect(hero_cta).to_contain_text("Domluvit hovor zdarma")
+    expect(page.locator(".hero input")).to_have_count(0)
+    menu_cta = page.locator(".top .btn-small")
+    menu_text = "Domluvit hovor" if width <= 640 else "Domluvit hovor zdarma"
+    expect(menu_cta).to_have_text(menu_text, use_inner_text=True)
+    assert page.evaluate("""() => {
+        const box = s => document.querySelector(s).getBoundingClientRect();
+        return box(".top nav").right <= box(".top-in").right
+            && box(".brand span").right <= box(".top nav").left;
+    }"""), (width, "menu přečnívá nebo překrývá název")
+    hero_cta.click()
+    expect(page.locator("#email")).to_be_in_viewport()
     page.locator("#email").fill("uvod@example.org")
     page.locator("#message").fill("Test z úvodu")
     for status in (502, 204):
